@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>Mathematical Simulator | OCTANEX</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    :root {
+      --orange: #ff8735;
+      --gold: #ffc18d;
+      --muted: #aaa39b;
+      --panel: #111;
+    }
+
+    .sim-hero {
+      min-height: 55vh;
+      padding: 140px 8% 75px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse at 80% 35%,rgba(255,105,20,.18),transparent 45%),
+        linear-gradient(120deg,#080808,#17100b);
+      border-bottom: 1px solid rgba(255,135,53,.2);
+    }
+
+    .eyebrow {
+      color: var(--orange);
+      font: 12px "Space Mono",monospace;
+      letter-spacing: 4px;
+      margin-bottom: 20px;
+    }
+
+    .sim-hero h1 {
+      color: #f5f1eb;
+      font-size: clamp(3.2rem,8vw,6.5rem);
+      line-height: .95;
+      margin: 0;
+    }
+
+    .sim-hero h1 span { color: var(--orange); }
+
+    .sim-hero p {
+      color: var(--muted);
+      max-width: 650px;
+      line-height: 1.9;
+      margin-top: 24px;
+    }
+
+    .sim-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 70px 7%;
+    }
+
+    .section-heading {
+      margin-bottom: 30px;
+    }
+
+    .section-heading small {
+      color: var(--orange);
+      font: 11px "Space Mono",monospace;
+      letter-spacing: 3px;
+    }
+
+    .section-heading h2 {
+      color: #f5f1eb;
+      font-size: clamp(2rem,5vw,3rem);
+      margin: 12px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 750px;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(290px,1fr));
+      gap: 22px;
+    }
+
+    .sim-card {
+      background: linear-gradient(145deg,#19130f,#0c0c0c);
+      border: 1px solid rgba(255,135,53,.22);
+      border-radius: 8px;
+      padding: 28px;
+      min-width: 0;
+    }
+
+    .sim-number {
+      color: var(--orange);
+      font: 11px "Space Mono",monospace;
+      letter-spacing: 2px;
+    }
+
+    .sim-card h3 {
+      color: #f5f1eb;
+      font-size: 1.4rem;
+      margin: 16px 0 10px;
+    }
+
+    .sim-card > p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: .9rem;
+      min-height: 48px;
+    }
+
+    .equation {
+      color: var(--gold);
+      background: #090909;
+      border: 1px solid rgba(255,135,53,.2);
+      border-left: 3px solid var(--orange);
+      padding: 17px;
+      margin: 20px 0;
+      font: 13px "Space Mono",monospace;
+      line-height: 1.9;
+      overflow-wrap: anywhere;
+    }
+
+    .field {
+      margin: 18px 0;
+    }
+
+    .field label {
+      display: block;
+      color: #c9c0b7;
+      font-size: .85rem;
+      margin-bottom: 8px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 13px;
+      background: #090909;
+      border: 1px solid #38302a;
+      color: #fff;
+      border-radius: 4px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--orange);
+    }
+
+    .calculate-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--orange);
+      color: #120b06;
+      border: none;
+      border-radius: 4px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: .25s;
+      margin-top: 10px;
+    }
+
+    .calculate-btn:hover {
+      background: #ffad70;
+      transform: translateY(-2px);
+    }
+
+    .result {
+      background: #090909;
+      border: 1px solid rgba(255,135,53,.25);
+      border-radius: 5px;
+      padding: 18px;
+      margin-top: 20px;
+      min-height: 105px;
+    }
+
+    .result-label {
+      color: #8e8379;
+      font: 10px "Space Mono",monospace;
+      letter-spacing: 2px;
+    }
+
+    .result-value {
+      display: block;
+      color: var(--orange);
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-top: 9px;
+      overflow-wrap: anywhere;
+    }
+
+    .result-detail {
+      display: block;
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.7;
+      margin-top: 8px;
+    }
+
+    .sim-note {
+      margin-top: 35px;
+      padding: 22px;
+      background: #111;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 5px;
+      color: var(--muted);
+      font-size: .87rem;
+      line-height: 1.8;
+    }
+
+    .sim-footer {
+      text-align: center;
+      padding: 35px 10px;
+      border-top: 1px solid rgba(255,135,53,.15);
+      color: #81776f;
+      font: 11px "Space Mono",monospace;
+      letter-spacing: 2px;
+    }
+
+    @media(max-width:650px) {
+      .sim-hero { padding-left: 6%; padding-right: 6%; }
+      .sim-container { padding-left: 6%; padding-right: 6%; }
+      .sim-card { padding: 22px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="loader">
+    <div class="loader-content">
+      <span>OCTANEX</span>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">OCTANEX<span>.</span></a>
+    <button id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+    <div class="nav-links">
+      <a href="index.html">HOME</a>
+      <a href="dashboard.html">DASHBOARD</a>
+      <a href="research.html">RESEARCH</a>
+      <a href="team.html">TEAM</a>
+    </div>
+  </nav>
+
+  <header class="sim-hero">
+    <div class="eyebrow">OCTANEX / INTERACTIVE LABORATORY</div>
+    <h1>MATHEMATICAL<br><span>SIMULATOR.</span></h1>
+    <p>
+      Enter values. Apply calculus. Explore the mathematical
+      relationships behind rates, derivatives, and accumulated quantities.
+    </p>
+  </header>
+
+  <main class="sim-container">
+
+    <section class="reveal">
+      <div class="section-heading">
+        <small>01 / CALCULUS LABORATORY</small>
+        <h2>Interactive Calculations</h2>
+        <p>
+          Three independent mathematical tools for experimenting
+          with differentiation and integration.
+        </p>
+      </div>
+
+      <div class="sim-grid">
+
+        <!-- DIFFERENTIATION -->
+        <article class="sim-card">
+          <div class="sim-number">LAB / 001</div>
+          <h3>Differentiation</h3>
+          <p>
+            Calculate the derivative of a quadratic function
+            and evaluate its instantaneous rate of change.
+          </p>
+
+          <div class="equation">
+            F(t) = at² + bt + c<br>
+            F'(t) = 2at + b
+          </div>
+
+          <div class="field">
+            <label for="diffA">Coefficient a</label>
+            <input id="diffA" type="number" step="any" value="2">
+          </div>
+
+          <div class="field">
+            <label for="diffB">Coefficient b</label>
+            <input id="diffB" type="number" step="any" value="3">
+          </div>
+
+          <div class="field">
+            <label for="diffC">Coefficient c</label>
+            <input id="diffC" type="number" step="any" value="1">
+          </div>
+
+          <div class="field">
+            <label for="diffT">Evaluate at t</label>
+            <input id="diffT" type="number" step="any" value="2">
+          </div>
+
+          <button class="calculate-btn" id="differentiateBtn">
+            CALCULATE DERIVATIVE
+          </button>
+
+          <div class="result" aria-live="polite">
+            <span class="result-label">INSTANTANEOUS RATE</span>
+            <strong class="result-value" id="diffResult">—</strong>
+            <span class="result-detail" id="diffDetail">
+              Enter values and calculate.
+            </span>
+          </div>
+        </article>
+
+        <!-- INTEGRATION -->
+        <article class="sim-card">
+          <div class="sim-number">LAB / 002</div>
+          <h3>Definite Integration</h3>
+          <p>
+            Calculate the accumulated value of a linear
+            rate function over a selected interval.
+          </p>
+
+          <div class="equation">
+            r(t) = at + b<br>
+            Total = ∫ₗᵘ (at + b) dt
+          </div>
+
+          <div class="field">
+            <label for="intA">Coefficient a</label>
+            <input id="intA" type="number" step="any" value="2">
+          </div>
+
+          <div class="field">
+            <label for="intB">Coefficient b</label>
+            <input id="intB" type="number" step="any" value="3">
+          </div>
+
+          <div class="field">
+            <label for="intLower">Lower limit</label>
+            <input id="intLower" type="number" step="any" value="0">
+          </div>
+
+          <div class="field">
+            <label for="intUpper">Upper limit</label>
+            <input id="intUpper" type="number" step="any" value="2">
+          </div>
+
+          <button class="calculate-btn" id="integrateBtn">
+            CALCULATE INTEGRAL
+          </button>
+
+          <div class="result" aria-live="polite">
+            <span class="result-label">ACCUMULATED VALUE</span>
+            <strong class="result-value" id="intResult">—</strong>
+            <span class="result-detail" id="intDetail">
+              Enter values and calculate.
+            </span>
+          </div>
+        </article>
+
+        <!-- FUEL RATE -->
+        <article class="sim-card">
+          <div class="sim-number">LAB / 003</div>
+          <h3>Fuel Rate Model</h3>
+          <p>
+            Explore a simplified linear rate function and
+            its accumulated value over time.
+          </p>
+
+          <div class="equation">
+            r(t) = mt + k<br>
+            F(T) = (m/2)T² + kT
+          </div>
+
+          <div class="field">
+            <label for="fuelM">Rate coefficient m</label>
+            <input id="fuelM" type="number" step="any" value="0.5">
+          </div>
+
+          <div class="field">
+            <label for="fuelK">Initial rate coefficient k</label>
+            <input id="fuelK" type="number" step="any" value="2">
+          </div>
+
+          <div class="field">
+            <label for="fuelTime">Duration (hours)</label>
+            <input id="fuelTime" type="number" min="0" step="any" value="4">
+          </div>
+
+          <button class="calculate-btn" id="fuelBtn">
+            RUN FUEL MODEL
+          </button>
+
+          <div class="result" aria-live="polite">
+            <span class="result-label">MODEL OUTPUT</span>
+            <strong class="result-value" id="fuelResult">—</strong>
+            <span class="result-detail" id="fuelDetail">
+              Enter values and run the model.
+            </span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="sim-note reveal">
+      <strong>MATHEMATICAL MODEL DISCLAIMER</strong><br>
+      These calculators evaluate the mathematical expressions shown.
+      The fuel-rate model is hypothetical and uses user-entered
+      coefficients. It is not calibrated against real vehicle data
+      and should not be interpreted as a real-world fuel-efficiency
+      prediction.
+    </section>
+
+  </main>
+
+  <footer class="sim-footer">
+    OCTANEX · OCTANE DEMONS · MATHEMATICS IN MOTION
+  </footer>
+
+  <a href="#" class="back-to-top" aria-label="Back to top">↑</a>
+
+  <script src="js/script.js"></script>
+
+  <script>
+    const getNumber = id => {
+      const value = document.getElementById(id).value.trim();
+      if (value === "") return NaN;
+      return Number(value);
+    };
+
+    const display = value => {
+      if (!Number.isFinite(value)) return "Invalid result";
+      return Number(value.toFixed(6)).toString();
+    };
+
+    function showError(resultId, detailId, message) {
+      document.getElementById(resultId).textContent = "Check inputs";
+      document.getElementById(detailId).textContent = message;
+    }
+
+    // LAB 001: Differentiation
+    document.getElementById("differentiateBtn").addEventListener("click", () => {
+      const a = getNumber("diffA");
+      const b = getNumber("diffB");
+      const c = getNumber("diffC");
+      const t = getNumber("diffT");
+
+      if (![a,b,c,t].every(Number.isFinite)) {
+        showError("diffResult","diffDetail","Enter valid numerical values.");
+        return;
+      }
+
+      const functionValue = a*t*t + b*t + c;
+      const derivative = 2*a*t + b;
+
+      document.getElementById("diffResult").textContent =
+        display(derivative);
+
+      document.getElementById("diffDetail").textContent =
+        `F(t) = ${display(a)}t² + ${display(b)}t + ${display(c)}. ` +
+        `At t = ${display(t)}, F(t) = ${display(functionValue)} and ` +
+        `F'(t) = ${display(derivative)}.`;
+    });
+
+    // LAB 002: Definite integration
+    document.getElementById("integrateBtn").addEventListener("click", () => {
+      const a = getNumber("intA");
+      const b = getNumber("intB");
+      const lower = getNumber("intLower");
+      const upper = getNumber("intUpper");
+
+      if (![a,b,lower,upper].every(Number.isFinite)) {
+        showError("intResult","intDetail","Enter valid numerical values.");
+        return;
+      }
+
+      const antiderivative = t => (a/2)*t*t + b*t;
+      const total = antiderivative(upper) - antiderivative(lower);
+
+      document.getElementById("intResult").textContent =
+        display(total);
+
+      document.getElementById("intDetail").textContent =
+        `Evaluated from ${display(lower)} to ${display(upper)}. ` +
+        `Antiderivative: (${display(a/2)})t² + (${display(b)})t.`;
+    });
+
+    // LAB 003: Simplified fuel-rate model
+    document.getElementById("fuelBtn").addEventListener("click", () => {
+      const m = getNumber("fuelM");
+      const k = getNumber("fuelK");
+      const time = getNumber("fuelTime");
+
+      if (![m,k,time].every(Number.isFinite) || time < 0) {
+        showError(
+          "fuelResult",
+          "fuelDetail",
+          "Enter valid coefficients and a non-negative duration."
+        );
+        return;
+      }
+
+      const initialRate = k;
+      const finalRate = m*time + k;
+      const total = (m/2)*time*time + k*time;
+
+      document.getElementById("fuelResult").textContent =
+        `${display(total)} L`;
+
+      document.getElementById("fuelDetail").textContent =
+        `Initial rate: ${display(initialRate)} L/h. ` +
+        `Final rate: ${display(finalRate)} L/h. ` +
+        `Duration: ${display(time)} hours.`;
+    });
+  </script>
+
+</body>
+</html>
