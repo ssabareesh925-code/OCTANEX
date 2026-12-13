@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>Unit 04 | Integral Calculus — OCTANEX</title>
+  <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    .unit-hero {
+      min-height: 55vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 8% 65px;
+      background:
+        radial-gradient(ellipse at 85% 35%, rgba(255,105,20,.13), transparent 45%),
+        linear-gradient(120deg,#090909,#15100c);
+      border-bottom: 1px solid rgba(255,145,50,.2);
+    }
+
+    .unit-kicker {
+      color: #ff8735;
+      font-family: "Space Mono", monospace;
+      letter-spacing: 4px;
+      font-size: .78rem;
+      margin-bottom: 20px;
+    }
+
+    .unit-hero h1 {
+      font-size: clamp(3rem,8vw,6.5rem);
+      line-height: .95;
+      max-width: 900px;
+      margin: 0;
+      color: #f5f1eb;
+    }
+
+    .unit-hero h1 span { color: #ff8735; }
+
+    .unit-hero p {
+      max-width: 680px;
+      color: #aaa39b;
+      line-height: 1.8;
+      margin-top: 25px;
+    }
+
+    .unit-content {
+      max-width: 1150px;
+      margin: auto;
+      padding: 65px 7%;
+    }
+
+    .topic {
+      margin-bottom: 55px;
+      padding-bottom: 35px;
+      border-bottom: 1px solid rgba(255,255,255,.09);
+    }
+
+    .topic-label {
+      color: #ff8735;
+      font: 12px "Space Mono",monospace;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .topic h2 {
+      color: #f4eee7;
+      font-size: clamp(1.7rem,4vw,2.5rem);
+      margin: 0 0 18px;
+    }
+
+    .topic p,.topic li {
+      color: #aaa39b;
+      line-height: 1.85;
+    }
+
+    .topic ul { padding-left: 22px; }
+
+    .formula {
+      background: linear-gradient(120deg,#17120e,#100e0c);
+      border: 1px solid rgba(255,135,53,.25);
+      border-left: 3px solid #ff8735;
+      padding: 23px;
+      margin: 22px 0;
+      border-radius: 5px;
+      color: #ffc18d;
+      font-family: "Space Mono",monospace;
+      font-size: clamp(.9rem,2vw,1.15rem);
+      overflow-x: auto;
+    }
+
+    .formula small {
+      display: block;
+      color: #8e8379;
+      font-size: .72rem;
+      margin-bottom: 12px;
+    }
+
+    .example {
+      background: #111;
+      border: 1px solid rgba(255,255,255,.1);
+      padding: 25px;
+      border-radius: 7px;
+      margin-top: 20px;
+    }
+
+    .example h3 {
+      color: #ff8735;
+      margin-top: 0;
+    }
+
+    .unit-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 45px;
+    }
+
+    .unit-nav a {
+      color: #ffad70;
+      text-decoration: none;
+      border: 1px solid rgba(255,135,53,.35);
+      padding: 13px 19px;
+      border-radius: 4px;
+      transition: .25s;
+    }
+
+    .unit-nav a:hover {
+      background: rgba(255,135,53,.1);
+      border-color: #ff8735;
+    }
+
+    .notice {
+      color: #92877d;
+      font-size: .85rem;
+      line-height: 1.7;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: #101010;
+      border-radius: 5px;
+    }
+
+    @media(max-width:600px) {
+      .unit-hero { padding-left: 6%; padding-right: 6%; }
+      .unit-content { padding-left: 6%; padding-right: 6%; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="loader">
+    <div class="loader-content">
+      <span>OCTANEX</span>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <a href="../index.html" class="logo">OCTANEX<span>.</span></a>
+    <button id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+    <div class="nav-links">
+      <a href="../index.html">HOME</a>
+      <a href="../dashboard.html">DASHBOARD</a>
+      <a href="../research.html">RESEARCH</a>
+      <a href="../team.html">TEAM</a>
+    </div>
+  </nav>
+
+  <header class="unit-hero">
+    <div class="unit-kicker">MATHEMATICAL FRAMEWORK / 04</div>
+    <h1>INTEGRAL<br><span>CALCULUS.</span></h1>
+    <p>
+      Understanding accumulation, areas, and the mathematical process
+      of recovering a function from its rate of change.
+    </p>
+  </header>
+
+  <main class="unit-content">
+
+    <section class="topic reveal">
+      <div class="topic-label">04.01 / FOUNDATIONS</div>
+      <h2>Introduction to Integration</h2>
+
+      <p>
+        Integration is a fundamental operation of calculus. It is commonly
+        understood as the reverse process of differentiation and is also
+        used to calculate accumulated quantities.
+      </p>
+
+      <div class="formula">
+        <small>INDEFINITE INTEGRAL</small>
+        ∫ f(x) dx = F(x) + C
+      </div>
+
+      <p>
+        Here, F(x) is an antiderivative of f(x), and C is the constant
+        of integration.
+      </p>
+
+      <div class="example">
+        <h3>Worked example</h3>
+        <p>Evaluate:</p>
+        <div class="formula">∫ 4x³ dx</div>
+        <p>Using the power rule:</p>
+        <div class="formula">
+          = 4 × (x⁴/4) + C<br>
+          = x⁴ + C
+        </div>
+      </div>
+    </section>
+
+    <section class="topic reveal">
+      <div class="topic-label">04.02 / STANDARD RESULTS</div>
+      <h2>Standard Integrals</h2>
+
+      <p>
+        Standard integration formulas provide direct solutions for
+        commonly occurring mathematical expressions.
+      </p>
+
+      <div class="formula">
+        <small>IMPORTANT RESULTS</small>
+        ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C, n ≠ -1<br><br>
+        ∫ 1/x dx = ln|x| + C<br><br>
+        ∫ eˣ dx = eˣ + C<br><br>
+        ∫ sin x dx = -cos x + C<br><br>
+        ∫ cos x dx = sin x + C
+      </div>
+
+      <div class="example">
+        <h3>Worked example</h3>
+        <p>Evaluate:</p>
+        <div class="formula">∫ (3x² + 2x + 5) dx</div>
+        <p>Integrate each term:</p>
+        <div class="formula">
+          = x³ + x² + 5x + C
+        </div>
+      </div>
+    </section>
+
+    <section class="topic reveal">
+      <div class="topic-label">04.03 / SUBSTITUTION</div>
+      <h2>Integration by Substitution</h2>
+
+      <p>
+        Substitution simplifies an integral by replacing a complicated
+        inner expression with a new variable.
+      </p>
+
+      <div class="formula">
+        <small>SUBSTITUTION METHOD</small>
+        Let u = g(x)<br>
+        Then du = g'(x) dx
+      </div>
+
+      <div class="example">
+        <h3>Worked example</h3>
+        <p>Evaluate:</p>
+        <div class="formula">∫ 2x(x² + 1)⁴ dx</div>
+
+        <p>Put:</p>
+        <div class="formula">
+          u = x² + 1<br>
+          du = 2x dx
+        </div>
+
+        <p>Therefore:</p>
+        <div class="formula">
+          ∫ u⁴ du<br>
+          = u⁵/5 + C
+        </div>
+
+        <p>Substituting back:</p>
+        <div class="formula">
+          = (x² + 1)⁵/5 + C
+        </div>
+      </div>
+    </section>
+
+    <section class="topic reveal">
+      <div class="topic-label">04.04 / PRODUCT INTEGRATION</div>
+      <h2>Integration by Parts</h2>
+
+      <p>
+        Integration by parts is useful when the integrand is a product
+        of two functions.
+      </p>
+
+      <div class="formula">
+        <small>INTEGRATION BY PARTS FORMULA</small>
+        ∫ u dv = uv - ∫ v du
+      </div>
+
+      <div class="example">
+        <h3>Worked example</h3>
+        <p>Evaluate:</p>
+        <div class="formula">∫ x eˣ dx</div>
+
+        <p>Choose:</p>
+        <div class="formula">
+          u = x, &nbsp; dv = eˣ dx<br>
+          du = dx, &nbsp; v = eˣ
+        </div>
+
+        <p>Apply the formula:</p>
+        <div class="formula">
+          = xeˣ - ∫ eˣ dx<br>
+          = xeˣ - eˣ + C<br>
+          = eˣ(x - 1) + C
+        </div>
+      </div>
+    </section>
+
+    <section class="topic reveal">
+      <div class="topic-label">04.05 / DEFINITE INTEGRATION</div>
+      <h2>Definite Integrals</h2>
+
+      <p>
+        A definite integral evaluates the accumulated value of a function
+        over a specified interval. It produces a numerical result when
+        the integral exists.
+      </p>
+
+      <div class="formula">
+        <small>FUNDAMENTAL EVALUATION FORM</small>
+        ∫ₐᵇ f(x) dx = F(b) - F(a)
+      </div>
+
+      <div class="example">
+        <h3>Worked example</h3>
+        <p>Evaluate:</p>
+        <div class="formula">
+          ∫₀² 3x² dx
+        </div>
+
+        <p>Antiderivative:</p>
+        <div class="formula">F(x) = x³</div>
+
+        <p>Apply the limits:</p>
+        <div class="formula">
+          = [x³]₀²<br>
+          = 2³ - 0³<br>
+          = 8
+        </div>
+      </div>
+    </section>
+
+    <section class="topic reveal">
+      <div class="topic-label">04.06 / MATHEMATICAL APPLICATION</div>
+      <h2>Accumulated Fuel Consumption</h2>
+
+      <p>
+        Integration can calculate accumulated quantities when a rate
+        is known as a function of time. For example, if a simplified
+        fuel-consumption rate is represented by:
+      </p>
+
+      <div class="formula">
+        r(t) = 2t + 3
+      </div>
+
+      <p>
+        where r(t) is measured in litres per hour and t in hours,
+        the accumulated quantity over an interval from 0 to 2 hours is:
+      </p>
+
+      <div class="formula">
+        F = ∫₀² (2t + 3) dt
+      </div>
+
+      <p>Integrating:</p>
+
+      <div class="formula">
+        F = [t² + 3t]₀²<br>
+        F = (4 + 6) - 0<br>
+        F = 10 litres
+      </div>
+
+      <p>
+        This is a simplified mathematical illustration of the
+        relationship between a rate and its accumulated quantity.
+      </p>
+    </section>
+
+    <div class="notice">
+      <strong>SYLLABUS ALIGNMENT NOTE</strong><br>
+      This is an introductory learning draft. Verify the exact integration
+      methods and prescribed applications against the official U23MA102
+      syllabus before final submission.
+    </div>
+
+    <div class="unit-nav">
+      <a href="unit-3-multivariable-calculus.html">← UNIT 03</a>
+      <a href="unit-5-differential-equations.html">UNIT 05 →</a>
+    </div>
+
+  </main>
+
+  <a href="#" class="back-to-top" aria-label="Back to top">↑</a>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>
