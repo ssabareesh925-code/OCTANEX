@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>Mathematical Applications | OCTANEX</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    :root {
+      --orange: #ff8735;
+      --gold: #ffc18d;
+      --muted: #aaa39b;
+    }
+
+    .app-hero {
+      min-height: 58vh;
+      padding: 140px 8% 75px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse at 80% 35%,rgba(255,105,20,.18),transparent 45%),
+        linear-gradient(120deg,#080808,#17100b);
+      border-bottom: 1px solid rgba(255,135,53,.2);
+    }
+
+    .eyebrow {
+      color: var(--orange);
+      font: 12px "Space Mono",monospace;
+      letter-spacing: 4px;
+      margin-bottom: 20px;
+    }
+
+    .app-hero h1 {
+      color: #f5f1eb;
+      font-size: clamp(3.2rem,8vw,6.5rem);
+      line-height: .95;
+      margin: 0;
+    }
+
+    .app-hero h1 span { color: var(--orange); }
+
+    .app-hero p {
+      color: var(--muted);
+      max-width: 680px;
+      line-height: 1.9;
+      margin-top: 24px;
+    }
+
+    .app-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 75px 7%;
+    }
+
+    .section-heading { margin-bottom: 35px; }
+
+    .section-heading small {
+      color: var(--orange);
+      font: 11px "Space Mono",monospace;
+      letter-spacing: 3px;
+    }
+
+    .section-heading h2 {
+      color: #f5f1eb;
+      font-size: clamp(2rem,5vw,3rem);
+      margin: 12px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 760px;
+      line-height: 1.8;
+    }
+
+    .application-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(270px,1fr));
+      gap: 20px;
+      margin-bottom: 75px;
+    }
+
+    .application-card {
+      background: linear-gradient(145deg,#19130f,#0c0c0c);
+      border: 1px solid rgba(255,135,53,.2);
+      padding: 28px;
+      border-radius: 7px;
+      transition: .3s;
+    }
+
+    .application-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--orange);
+    }
+
+    .unit-tag {
+      color: var(--orange);
+      font: 11px "Space Mono",monospace;
+      letter-spacing: 2px;
+    }
+
+    .application-card h3 {
+      color: #f5f1eb;
+      margin: 17px 0 10px;
+      font-size: 1.35rem;
+    }
+
+    .application-card p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: .93rem;
+    }
+
+    .equation {
+      background: #090909;
+      border: 1px solid rgba(255,135,53,.2);
+      border-left: 3px solid var(--orange);
+      padding: 17px;
+      margin-top: 20px;
+      color: var(--gold);
+      font: 13px "Space Mono",monospace;
+      line-height: 1.9;
+      overflow-wrap: anywhere;
+    }
+
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+      gap: 14px;
+      margin: 35px 0 75px;
+    }
+
+    .workflow-step {
+      padding: 24px;
+      background: #111;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 6px;
+    }
+
+    .workflow-step span {
+      color: var(--orange);
+      font: 11px "Space Mono",monospace;
+    }
+
+    .workflow-step h3 {
+      color: #f5f1eb;
+      margin: 13px 0 8px;
+      font-size: 1.1rem;
+    }
+
+    .workflow-step p {
+      color: var(--muted);
+      font-size: .88rem;
+      line-height: 1.7;
+    }
+
+    .application-note {
+      padding: 22px;
+      background: #111;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 5px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: .88rem;
+    }
+
+    .action-link {
+      display: inline-block;
+      margin-top: 18px;
+      color: var(--gold);
+      text-decoration: none;
+      border: 1px solid rgba(255,135,53,.35);
+      padding: 11px 16px;
+      border-radius: 4px;
+      transition: .25s;
+    }
+
+    .action-link:hover {
+      background: rgba(255,135,53,.1);
+      border-color: var(--orange);
+    }
+
+    @media(max-width:650px) {
+      .app-hero { padding-left: 6%; padding-right: 6%; }
+      .app-container { padding-left: 6%; padding-right: 6%; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="loader">
+    <div class="loader-content">
+      <span>OCTANEX</span>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">OCTANEX<span>.</span></a>
+    <button id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+    <div class="nav-links">
+      <a href="index.html">HOME</a>
+      <a href="dashboard.html">DASHBOARD</a>
+      <a href="research.html">RESEARCH</a>
+      <a href="team.html">TEAM</a>
+    </div>
+  </nav>
+
+  <header class="app-hero">
+    <div class="eyebrow">OCTANEX / MATHEMATICAL APPLICATIONS</div>
+    <h1>MATHEMATICS<br><span>IN MOTION.</span></h1>
+    <p>
+      Five mathematical areas. Multiple engineering contexts.
+      Explore how calculus concepts can represent changing
+      quantities and relationships in simplified fuel-related models.
+    </p>
+  </header>
+
+  <main class="app-container">
+
+    <section class="reveal">
+      <div class="section-heading">
+        <small>01 / UNIT-WISE APPLICATIONS</small>
+        <h2>Where Mathematics Connects</h2>
+        <p>
+          Each example demonstrates a mathematical idea.
+          The models below are educational illustrations,
+          not experimentally validated vehicle predictions.
+        </p>
+      </div>
+
+      <div class="application-grid">
+
+        <article class="application-card">
+          <div class="unit-tag">UNIT 01 / MATRICES</div>
+          <h3>Structured Data Representation</h3>
+          <p>
+            Matrices can organise values from multiple hypothetical
+            operating conditions into a structured mathematical form.
+          </p>
+          <div class="equation">
+            A = [aᵢⱼ]<br><br>
+            A = [ 10 &nbsp; 20 ]<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;[ 15 &nbsp; 25 ]
+          </div>
+          <p>
+            Rows and columns can represent different observations
+            and selected variables.
+          </p>
+          <a class="action-link" href="units/unit-1-matrices.html">
+            EXPLORE UNIT 01 →
+          </a>
+        </article>
+
+        <article class="application-card">
+          <div class="unit-tag">UNIT 02 / DIFFERENTIATION</div>
+          <h3>Rate of Change</h3>
+          <p>
+            Derivatives can describe how a mathematical quantity
+            changes as time or another input changes.
+          </p>
+          <div class="equation">
+            F(t) = 2t² + 3t<br><br>
+            F'(t) = 4t + 3
+          </div>
+          <p>
+            At t = 2, the derivative is 11 in the model's
+            corresponding rate units.
+          </p>
+          <a class="action-link" href="units/unit-2-differential-calculus.html">
+            EXPLORE UNIT 02 →
+          </a>
+        </article>
+
+        <article class="application-card">
+          <div class="unit-tag">UNIT 03 / MULTIVARIABLE CALCULUS</div>
+          <h3>Multiple Variables</h3>
+          <p>
+            A mathematical function can represent an output
+            influenced by several independent variables.
+          </p>
+          <div class="equation">
+            z = f(x,y)<br><br>
+            ∂z/∂x<br>
+            ∂z/∂y
+          </div>
+          <p>
+            Partial derivatives examine the influence of
+            individual inputs.
+          </p>
+          <a class="action-link" href="units/unit-3-multivariable-calculus.html">
+            EXPLORE UNIT 03 →
+          </a>
+        </article>
+
+        <article class="application-card">
+          <div class="unit-tag">UNIT 04 / INTEGRATION</div>
+          <h3>Accumulated Quantity</h3>
+          <p>
+            Integration connects a rate function with the
+            total accumulated value over a time interval.
+          </p>
+          <div class="equation">
+            r(t) = 2t + 3<br><br>
+            F = ∫₀² (2t + 3) dt<br><br>
+            F = 10
+          </div>
+          <p>
+            The result represents the accumulated quantity
+            under the stated hypothetical rate model.
+          </p>
+          <a class="action-link" href="units/unit-4-integral-calculus.html">
+            EXPLORE UNIT 04 →
+          </a>
+        </article>
+
+        <article class="application-card">
+          <div class="unit-tag">UNIT 05 / DIFFERENTIAL EQUATIONS</div>
+          <h3>Rate-Based Models</h3>
+          <p>
+            Differential equations describe relationships between
+            an unknown quantity and its rate of change.
+          </p>
+          <div class="equation">
+            dF/dt = k<br><br>
+            F(t) = kt + C
+          </div>
+          <p>
+            A constant-rate model produces a linear
+            accumulated quantity.
+          </p>
+          <a class="action-link" href="units/unit-5-differential-equations.html">
+            EXPLORE UNIT 05 →
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="section-heading">
+        <small>02 / MATHEMATICAL WORKFLOW</small>
+        <h2>From Variables to Results</h2>
+        <p>
+          A simple workflow for constructing and interpreting
+          a mathematical model.
+        </p>
+      </div>
+
+      <div class="workflow">
+
+        <article class="workflow-step">
+          <span>STEP 01</span>
+          <h3>Define</h3>
+          <p>Identify the quantity and its independent variables.</p>
+        </article>
+
+        <article class="workflow-step">
+          <span>STEP 02</span>
+          <h3>Formulate</h3>
+          <p>Construct a mathematical expression using stated assumptions.</p>
+        </article>
+
+        <article class="workflow-step">
+          <span>STEP 03</span>
+          <h3>Calculate</h3>
+          <p>Apply the relevant calculus operation.</p>
+        </article>
+
+        <article class="workflow-step">
+          <span>STEP 04</span>
+          <h3>Interpret</h3>
+          <p>Explain the result and its mathematical meaning.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="section-heading">
+        <small>03 / EXPERIMENTAL INTERACTION</small>
+        <h2>Try the Mathematics</h2>
+        <p>
+          Change the inputs in the OCTANEX simulator and observe
+          how the calculated outputs respond.
+        </p>
+        <a href="simulator.html" class="action-link">
+          OPEN MATHEMATICAL SIMULATOR →
+        </a>
+      </div>
+    </section>
+
+    <section class="application-note">
+      <strong>IMPORTANT MODEL LIMITATION</strong><br>
+      All fuel-related equations on this page are simplified
+      mathematical examples. They do not establish actual fuel
+      efficiency, vehicle performance, or engineering accuracy.
+      Such conclusions require appropriate physical data,
+      validated assumptions, and experimental testing.
+    </section>
+
+  </main>
+
+  <a href="#" class="back-to-top" aria-label="Back to top">↑</a>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
