@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>Team OCTANE DEMONS | OCTANEX</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .team-hero {
+      min-height: 62vh;
+      padding: 140px 8% 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse at 80% 40%,rgba(255,105,20,.17),transparent 45%),
+        linear-gradient(120deg,#080808,#17100b);
+      border-bottom: 1px solid rgba(255,135,53,.2);
+    }
+
+    .eyebrow {
+      color: #ff8735;
+      font: 12px "Space Mono",monospace;
+      letter-spacing: 4px;
+      margin-bottom: 22px;
+    }
+
+    .team-hero h1 {
+      color: #f5f1eb;
+      font-size: clamp(3.5rem,9vw,7rem);
+      line-height: .92;
+      margin: 0;
+    }
+
+    .team-hero h1 span { color: #ff8735; }
+
+    .team-hero p {
+      max-width: 680px;
+      color: #aaa39b;
+      line-height: 1.9;
+      margin-top: 25px;
+    }
+
+    .team-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 75px 7%;
+    }
+
+    .section-heading {
+      margin-bottom: 35px;
+    }
+
+    .section-heading small {
+      color: #ff8735;
+      font: 11px "Space Mono",monospace;
+      letter-spacing: 3px;
+    }
+
+    .section-heading h2 {
+      color: #f5f1eb;
+      font-size: clamp(2rem,5vw,3.2rem);
+      margin: 12px 0;
+    }
+
+    .section-heading p {
+      color: #aaa39b;
+      line-height: 1.8;
+      max-width: 760px;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(245px,1fr));
+      gap: 18px;
+      margin-bottom: 75px;
+    }
+
+    .member-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg,#19130f,#0c0c0c);
+      border: 1px solid rgba(255,135,53,.2);
+      padding: 28px;
+      min-height: 205px;
+      border-radius: 7px;
+      transition: .3s;
+    }
+
+    .member-card:hover {
+      transform: translateY(-6px);
+      border-color: #ff8735;
+      box-shadow: 0 15px 35px rgba(255,100,20,.08);
+    }
+
+    .member-index {
+      color: #ff8735;
+      font: 12px "Space Mono",monospace;
+    }
+
+    .member-card h3 {
+      color: #f5f1eb;
+      font-size: 1.45rem;
+      margin: 24px 0 8px;
+    }
+
+    .member-card p {
+      color: #aaa39b;
+      line-height: 1.6;
+      margin: 0;
+      font-size: .9rem;
+    }
+
+    .role {
+      display: inline-block;
+      color: #ffc18d;
+      font: 10px "Space Mono",monospace;
+      letter-spacing: 1px;
+      margin-top: 20px;
+      border: 1px solid rgba(255,135,53,.3);
+      padding: 7px 10px;
+      border-radius: 3px;
+    }
+
+    .highlight-card {
+      border-color: rgba(255,135,53,.55);
+      background: linear-gradient(145deg,#21160e,#0c0c0c);
+    }
+
+    .credit-panel {
+      background: linear-gradient(120deg,#19120d,#101010);
+      border: 1px solid rgba(255,135,53,.25);
+      border-radius: 7px;
+      padding: 35px;
+      margin: 25px 0;
+    }
+
+    .credit-panel h3 {
+      color: #ff8735;
+      margin-top: 0;
+      font-size: 1.3rem;
+    }
+
+    .credit-panel p {
+      color: #aaa39b;
+      line-height: 1.9;
+      margin-bottom: 8px;
+    }
+
+    .credit-name {
+      color: #f5f1eb;
+      font-weight: 600;
+    }
+
+    .team-statement {
+      margin-top: 60px;
+      padding: 55px 25px;
+      text-align: center;
+      border-top: 1px solid rgba(255,135,53,.25);
+      border-bottom: 1px solid rgba(255,135,53,.25);
+    }
+
+    .team-statement h2 {
+      color: #f5f1eb;
+      font-size: clamp(2rem,5vw,3.5rem);
+      margin: 0;
+    }
+
+    .team-statement h2 span { color: #ff8735; }
+
+    .team-statement p {
+      color: #aaa39b;
+      letter-spacing: 2px;
+      font: 11px "Space Mono",monospace;
+      margin-top: 20px;
+    }
+
+    @media(max-width:650px) {
+      .team-hero { padding-left: 6%; padding-right: 6%; }
+      .team-container { padding-left: 6%; padding-right: 6%; }
+      .credit-panel { padding: 25px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="loader">
+    <div class="loader-content">
+      <span>OCTANEX</span>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">OCTANEX<span>.</span></a>
+    <button id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+    <div class="nav-links">
+      <a href="index.html">HOME</a>
+      <a href="dashboard.html">DASHBOARD</a>
+      <a href="research.html">RESEARCH</a>
+      <a href="team.html" class="active">TEAM</a>
+    </div>
+  </nav>
+
+  <header class="team-hero">
+    <div class="eyebrow">OCTANEX / PEOPLE BEHIND THE PROJECT</div>
+    <h1>OCTANE<br><span>DEMONS.</span></h1>
+    <p>
+      Six contributors. One mathematical mission.
+      A collaborative effort to explore calculus through
+      structured learning, research, and digital development.
+    </p>
+  </header>
+
+  <main class="team-container">
+
+    <section class="reveal">
+      <div class="section-heading">
+        <small>01 / THE TEAM</small>
+        <h2>Meet the Team</h2>
+        <p>
+          OCTANE DEMONS is the team behind OCTANEX.
+          Each member contributes to the development,
+          mathematical analysis, research, and presentation
+          of the project.
+        </p>
+      </div>
+
+      <div class="team-grid">
+
+        <article class="member-card highlight-card">
+          <div class="member-index">MEMBER / 01</div>
+          <h3>Sabarish P</h3>
+          <p>Project development and technical implementation.</p>
+          <span class="role">LEAD DEVELOPER</span>
+        </article>
+
+        <article class="member-card highlight-card">
+          <div class="member-index">MEMBER / 02</div>
+          <h3>Vinish A</h3>
+          <p>Project coordination and team management.</p>
+          <span class="role">PROJECT LEAD & COORDINATOR</span>
+        </article>
+
+        <article class="member-card">
+          <div class="member-index">MEMBER / 03</div>
+          <h3>Thirukumaran S</h3>
+          <p>Research support and mathematical context exploration.</p>
+          <span class="role">SPACE RESEARCH ANALYST</span>
+        </article>
+
+        <article class="member-card">
+          <div class="member-index">MEMBER / 04</div>
+          <h3>Nithyasri A</h3>
+          <p>Research material and educational content development.</p>
+          <span class="role">RESEARCH & CONTENT SPECIALIST</span>
+        </article>
+
+        <article class="member-card">
+          <div class="member-index">MEMBER / 05</div>
+          <h3>Radhipriya K</h3>
+          <p>Mathematical reasoning and calculation review.</p>
+          <span class="role">MATHEMATICAL ANALYST</span>
+        </article>
+
+        <article class="member-card">
+          <div class="member-index">MEMBER / 06</div>
+          <h3>Ramya M</h3>
+          <p>Project records and presentation preparation.</p>
+          <span class="role">DOCUMENTATION & PRESENTATION SPECIALIST</span>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="section-heading">
+        <small>02 / FACULTY GUIDANCE</small>
+        <h2>Project Guide</h2>
+        <p>
+          OCTANEX is developed with academic guidance
+          as part of the Calculus for Engineers project.
+        </p>
+      </div>
+
+      <div class="credit-panel">
+        <h3>FACULTY GUIDE</h3>
+        <p class="credit-name">Dr. S. Amali Theresa</p>
+        <p>Project Guide</p>
+        <p>Calculus for Engineers — U23MA102</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="section-heading">
+        <small>03 / INSTITUTION</small>
+        <h2>Academic Identity</h2>
+      </div>
+
+      <div class="credit-panel">
+        <h3>NEHRU INSTITUTE OF TECHNOLOGY</h3>
+        <p class="credit-name">Coimbatore, Tamil Nadu</p>
+        <p>Bachelor of Technology</p>
+        <p>Information Technology</p>
+        <p>Course: Calculus for Engineers</p>
+        <p>Course Code: U23MA102</p>
+      </div>
+    </section>
+
+    <section class="team-statement reveal">
+      <h2>ONE TEAM.<br><span>ONE MISSION.</span></h2>
+      <p>OCTANE DEMONS · POWERED BY MATHEMATICS</p>
+    </section>
+
+  </main>
+
+  <a href="#" class="back-to-top" aria-label="Back to top">↑</a>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
