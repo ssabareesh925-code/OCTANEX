@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080909">
+
+<title>OCTANEX | Operations Dashboard</title>
+
+<link rel="stylesheet" href="css/style.css">
+<script src="js/script.js" defer></script>
+
+<style>
+.dashboard-hero {
+    padding-top: 155px;
+    padding-bottom: 65px;
+}
+
+.dashboard-status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.status-item {
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    padding: 15px 20px;
+    flex: 1;
+    min-width: 140px;
+}
+
+.status-item strong {
+    display: block;
+    font: 700 28px var(--font-heading);
+    color: var(--orange);
+}
+
+.status-item span {
+    color: var(--muted);
+    font: 10px var(--font-code);
+}
+
+.dashboard-section {
+    padding-top: 45px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.dashboard-module {
+    min-height: 210px;
+    padding: 27px;
+    border: 1px solid var(--border);
+    background: linear-gradient(145deg,#171c18,#0b0e0c);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: .3s ease;
+}
+
+.dashboard-module:hover {
+    border-color: var(--orange);
+    transform: translateY(-6px);
+}
+
+.module-number {
+    color: var(--orange);
+    font: 11px var(--font-code);
+}
+
+.module-icon {
+    font: 42px var(--font-heading);
+    color: var(--orange-light);
+    margin: 12px 0;
+}
+
+.dashboard-module h3 {
+    font: 700 25px var(--font-heading);
+}
+
+.dashboard-module p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.module-link {
+    color: var(--orange);
+    font: 10px var(--font-code);
+    margin-top: 20px;
+}
+
+.dashboard-note {
+    margin-top: 35px;
+    padding: 25px;
+    border-left: 2px solid var(--orange);
+    background: rgba(255,107,36,.05);
+}
+
+.dashboard-note p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+@media(max-width:800px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:550px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader" id="loader">
+    <div class="loader-mark">O<span>X</span></div>
+    <div class="loader-line"></div>
+    <p>INITIALIZING OPERATIONS</p>
+</div>
+
+<div class="ambient"></div>
+<div class="noise"></div>
+
+<header class="navbar">
+
+    <a href="index.html" class="brand">
+        <span class="brand-symbol">O<span>X</span></span>
+        <span class="brand-name">
+            OCTANEX
+            <small>MATHEMATICAL SYSTEMS</small>
+        </span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="index.html">HOME</a>
+        <a href="dashboard.html" class="active">DASHBOARD</a>
+        <a href="research.html">RESEARCH</a>
+        <a href="simulator.html">SIMULATOR</a>
+        <a href="team.html">TEAM</a>
+    </nav>
+
+    <a href="index.html" class="nav-cta">MAIN SITE ↗</a>
+
+    <button class="menu-toggle" id="menuToggle"
+        aria-label="Toggle navigation">☰</button>
+
+</header>
+
+<main>
+
+<section class="section dashboard-hero">
+
+    <p class="section-kicker">
+        OCTANEX / CENTRAL OPERATIONS
+    </p>
+
+    <h1 style="font:900 clamp(65px,10vw,115px)/.9 var(--font-heading);margin-top:25px">
+        MATHEMATICAL<br>
+        <span class="orange-text">OPERATIONS.</span>
+    </h1>
+
+    <p class="hero-description">
+        Your central access point to engineering mathematics,
+        mathematical investigations, computational applications
+        and the five units of U23MA102.
+    </p>
+
+    <div class="dashboard-status">
+
+        <div class="status-item">
+            <strong>05</strong>
+            <span>SYLLABUS UNITS</span>
+        </div>
+
+        <div class="status-item">
+            <strong>06</strong>
+            <span>TEAM CONTRIBUTORS</span>
+        </div>
+
+        <div class="status-item">
+            <strong>01</strong>
+            <span>MATHEMATICAL PLATFORM</span>
+        </div>
+
+        <div class="status-item">
+            <strong>2026</strong>
+            <span>PROJECT YEAR</span>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section dashboard-section">
+
+    <div class="section-heading">
+        <span class="section-number">01 / MATHEMATICS</span>
+        <span class="section-tag">U23MA102</span>
+    </div>
+
+    <div class="section-title-row">
+        <div>
+            <p class="section-kicker">ACADEMIC MODULES</p>
+            <h2>THE FIVE <span class="orange-text">UNITS.</span></h2>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <a href="units/unit-1-matrices.html"
+           class="dashboard-module">
+            <span class="module-number">MODULE / 01</span>
+            <span class="module-icon">[A]</span>
+            <div>
+                <h3>MATRICES</h3>
+                <p>Matrix concepts, operations and syllabus-based applications.</p>
+            </div>
+            <span class="module-link">OPEN UNIT ↗</span>
+        </a>
+
+        <a href="units/unit-2-differential-calculus.html"
+           class="dashboard-module">
+            <span class="module-number">MODULE / 02</span>
+            <span class="module-icon">dy/dx</span>
+            <div>
+                <h3>DIFFERENTIAL CALCULUS</h3>
+                <p>Differentiation, derivatives and mathematical applications.</p>
+            </div>
+            <span class="module-link">OPEN UNIT ↗</span>
+        </a>
+
+        <a href="units/unit-3-multivariable-calculus.html"
+           class="dashboard-module">
+            <span class="module-number">MODULE / 03</span>
+            <span class="module-icon">∂f</span>
+            <div>
+                <h3>MULTIVARIABLE CALCULUS</h3>
+                <p>Functions of multiple variables and partial derivatives.</p>
+            </div>
+            <span class="module-link">OPEN UNIT ↗</span>
+        </a>
+
+        <a href="units/unit-4-integral-calculus.html"
+           class="dashboard-module">
+            <span class="module-number">MODULE / 04</span>
+            <span class="module-icon">∫</span>
+            <div>
+                <h3>INTEGRAL CALCULUS</h3>
+                <p>Integration, accumulation and definite integrals.</p>
+            </div>
+            <span class="module-link">OPEN UNIT ↗</span>
+        </a>
+
+        <a href="units/unit-5-differential-equations.html"
+           class="dashboard-module">
+            <span class="module-number">MODULE / 05</span>
+            <span class="module-icon">dy/dt</span>
+            <div>
+                <h3>DIFFERENTIAL EQUATIONS</h3>
+                <p>Differential equations and mathematical modelling.</p>
+            </div>
+            <span class="module-link">OPEN UNIT ↗</span>
+        </a>
+
+    </div>
+
+</section>
+
+<section class="section dashboard-section">
+
+    <div class="section-heading">
+        <span class="section-number">02 / INVESTIGATION</span>
+        <span class="section-tag">MATHEMATICAL APPLICATIONS</span>
+    </div>
+
+    <h2 style="font:800 clamp(40px,6vw,65px)/1 var(--font-heading)">
+        BEYOND THE <span class="orange-text">CLASSROOM.</span>
+    </h2>
+
+    <div class="dashboard-grid" style="margin-top:35px">
+
+        <a href="research.html" class="dashboard-module">
+            <span class="module-number">RESEARCH / 01</span>
+            <span class="module-icon">Σ</span>
+            <div>
+                <h3>RESEARCH CENTRE</h3>
+                <p>Mathematical derivations, investigations and worked examples.</p>
+            </div>
+            <span class="module-link">EXPLORE RESEARCH ↗</span>
+        </a>
+
+        <a href="simulator.html" class="dashboard-module">
+            <span class="module-number">COMPUTATION / 02</span>
+            <span class="module-icon">ƒ(x)</span>
+            <div>
+                <h3>MATHEMATICAL SIMULATOR</h3>
+                <p>Interactive mathematical functions and visual demonstrations.</p>
+            </div>
+            <span class="module-link">OPEN SIMULATOR ↗</span>
+        </a>
+
+        <a href="team.html" class="dashboard-module">
+            <span class="module-number">PROJECT / 03</span>
+            <span class="module-icon">OX</span>
+            <div>
+                <h3>OCTANE DEMONS</h3>
+                <p>Meet the contributors and explore the project information.</p>
+            </div>
+            <span class="module-link">MEET THE TEAM ↗</span>
+        </a>
+
+    </div>
+
+    <div class="dashboard-note">
+        <span class="section-kicker">ACADEMIC INTEGRITY / U23MA102</span>
+        <p>
+            All mathematical lessons, formulas, derivations and
+            numerical examples will follow the official U23MA102
+            syllabus. Fuel-related examples will be used to
+            demonstrate the mathematical concepts without
+            replacing the prescribed curriculum.
+        </p>
+    </div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+
+    <div class="footer-main">
+        <a href="index.html" class="brand">
+            <span class="brand-symbol">O<span>X</span></span>
+            <span class="brand-name">
+                OCTANEX
+                <small>MATHEMATICAL SYSTEMS</small>
+            </span>
+        </a>
+
+        <p>MATHEMATICS IN MOTION.</p>
+    </div>
+
+    <div class="footer-bottom">
+        <span>© 2026 OCTANEX</span>
+        <span>TEAM OCTANE DEMONS</span>
+        <span>NEHRU INSTITUTE OF TECHNOLOGY</span>
+    </div>
+
+    <div class="credits">
+        DESIGNED & DEVELOPED BY SABARISH P
+    </div>
+
+</footer>
+
+<button class="back-to-top" id="backToTop"
+    aria-label="Back to top">↑</button>
+
+</body>
+</html>
