@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080909">
+
+<title>Unit 01 | Matrices — OCTANEX</title>
+
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/script.js" defer></script>
+
+<style>
+.unit-hero {
+    padding-top: 155px;
+    padding-bottom: 65px;
+}
+
+.unit-code {
+    color: var(--orange);
+    font: 12px var(--font-code);
+    letter-spacing: 2px;
+}
+
+.unit-heading {
+    margin-top: 25px;
+    font: 900 clamp(75px,12vw,135px)/.85 var(--font-heading);
+}
+
+.unit-intro {
+    max-width: 700px;
+    color: var(--muted);
+    margin-top: 25px;
+    line-height: 1.9;
+}
+
+.math-panel {
+    padding: 30px;
+    margin: 25px 0;
+    border: 1px solid var(--border);
+    background: linear-gradient(145deg,#171c18,#0c0f0d);
+}
+
+.math-panel h3 {
+    font: 700 26px var(--font-heading);
+    margin-bottom: 15px;
+}
+
+.formula {
+    color: var(--orange-light);
+    font: clamp(17px,3vw,24px) var(--font-code);
+    margin: 20px 0;
+    overflow-wrap: anywhere;
+}
+
+.math-text {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.example-box {
+    margin-top: 20px;
+    padding: 24px;
+    border-left: 2px solid var(--orange);
+    background: rgba(255,107,36,.045);
+}
+
+.matrix-display {
+    display: inline-grid;
+    grid-template-columns: repeat(2,50px);
+    gap: 12px;
+    padding: 20px;
+    margin: 15px 0;
+    border-left: 2px solid var(--orange);
+    border-right: 2px solid var(--orange);
+    font: 20px var(--font-code);
+    color: var(--orange-light);
+}
+
+.topic-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 17px;
+    margin-top: 25px;
+}
+
+.topic-card {
+    border: 1px solid var(--border);
+    padding: 24px;
+    background: var(--bg-soft);
+}
+
+.topic-card h3 {
+    color: var(--orange);
+    font: 700 24px var(--font-heading);
+}
+
+.topic-card p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.unit-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 60px;
+}
+
+.unit-navigation a {
+    padding: 14px 20px;
+    border: 1px solid var(--border);
+    color: var(--orange);
+    font: 11px var(--font-code);
+}
+
+.unit-navigation a:hover {
+    border-color: var(--orange);
+}
+
+@media(max-width:600px) {
+    .topic-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader" id="loader">
+    <div class="loader-mark">O<span>X</span></div>
+    <div class="loader-line"></div>
+    <p>LOADING MATHEMATICAL MODULE</p>
+</div>
+
+<div class="ambient"></div>
+<div class="noise"></div>
+
+<header class="navbar">
+
+    <a href="../index.html" class="brand">
+        <span class="brand-symbol">O<span>X</span></span>
+        <span class="brand-name">
+            OCTANEX
+            <small>MATHEMATICAL SYSTEMS</small>
+        </span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="../index.html">HOME</a>
+        <a href="../dashboard.html">DASHBOARD</a>
+        <a href="../research.html">RESEARCH</a>
+        <a href="../simulator.html">SIMULATOR</a>
+    </nav>
+
+    <a href="../dashboard.html" class="nav-cta">ALL UNITS ↗</a>
+
+    <button class="menu-toggle" id="menuToggle"
+        aria-label="Toggle navigation">☰</button>
+
+</header>
+
+<main>
+
+<section class="section unit-hero">
+
+    <p class="unit-code">U23MA102 / UNIT 01</p>
+
+    <h1 class="unit-heading">
+        <span class="orange-text">MATRICES.</span>
+    </h1>
+
+    <p class="section-kicker">
+        MATHEMATICAL STRUCTURES & REPRESENTATION
+    </p>
+
+    <p class="unit-intro">
+        Matrices provide a systematic mathematical framework
+        for organizing numerical information, representing
+        systems of equations and performing structured
+        mathematical operations.
+    </p>
+
+</section>
+
+<section class="section">
+
+    <div class="section-heading">
+        <span class="section-number">01 / FUNDAMENTALS</span>
+        <span class="section-tag">INTRODUCTION</span>
+    </div>
+
+    <div class="math-panel">
+
+        <h3>What is a Matrix?</h3>
+
+        <p class="math-text">
+            A matrix is a rectangular arrangement of elements
+            organized into rows and columns. The elements may
+            represent real numbers or other mathematical values.
+        </p>
+
+        <div class="formula">
+            A = [aᵢⱼ]ₘₓₙ
+        </div>
+
+        <p class="math-text">
+            Where m represents the number of rows and n
+            represents the number of columns. The element
+            aᵢⱼ occupies the ith row and jth column.
+        </p>
+
+    </div>
+
+    <div class="math-panel">
+
+        <h3>Illustrative Matrix</h3>
+
+        <div class="matrix-display">
+            <span>2</span>
+            <span>4</span>
+            <span>6</span>
+            <span>8</span>
+        </div>
+
+        <p class="math-text">
+            This is a 2 × 2 matrix containing two rows
+            and two columns.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="section-heading">
+        <span class="section-number">02 / CONCEPTS</span>
+        <span class="section-tag">MATRIX STRUCTURES</span>
+    </div>
+
+    <h2 style="font:800 clamp(40px,6vw,65px)/1 var(--font-heading)">
+        MATRIX <span class="orange-text">TYPES.</span>
+    </h2>
+
+    <div class="topic-grid">
+
+        <article class="topic-card">
+            <h3>Row Matrix</h3>
+            <p>A matrix containing exactly one row.</p>
+            <div class="formula">A = [1  2  3]</div>
+        </article>
+
+        <article class="topic-card">
+            <h3>Column Matrix</h3>
+            <p>A matrix containing exactly one column.</p>
+            <div class="formula">A = [1, 2, 3]ᵀ</div>
+        </article>
+
+        <article class="topic-card">
+            <h3>Square Matrix</h3>
+            <p>A matrix having an equal number of rows and columns.</p>
+            <div class="formula">m = n</div>
+        </article>
+
+        <article class="topic-card">
+            <h3>Diagonal Matrix</h3>
+            <p>A square matrix whose non-diagonal elements are zero.</p>
+            <div class="formula">aᵢⱼ = 0, i ≠ j</div>
+        </article>
+
+        <article class="topic-card">
+            <h3>Identity Matrix</h3>
+            <p>A square matrix with diagonal elements equal to one and all other elements zero.</p>
+            <div class="formula">I × A = A</div>
+        </article>
+
+        <article class="topic-card">
+            <h3>Zero Matrix</h3>
+            <p>A matrix in which every element is zero.</p>
+            <div class="formula">A = [0]ₘₓₙ</div>
+        </article>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="section-heading">
+        <span class="section-number">03 / OPERATIONS</span>
+        <span class="section-tag">MATHEMATICAL METHODS</span>
+    </div>
+
+    <div class="math-panel">
+
+        <h3>Matrix Addition</h3>
+
+        <p class="math-text">
+            Two matrices of the same order can be added by
+            adding their corresponding elements.
+        </p>
+
+        <div class="formula">
+            A + B = [aᵢⱼ + bᵢⱼ]
+        </div>
+
+    </div>
+
+    <div class="math-panel">
+
+        <h3>Scalar Multiplication</h3>
+
+        <p class="math-text">
+            Every element of a matrix is multiplied
+            by the given scalar.
+        </p>
+
+        <div class="formula">
+            kA = [kaᵢⱼ]
+        </div>
+
+    </div>
+
+    <div class="math-panel">
+
+        <h3>Matrix Multiplication</h3>
+
+        <p class="math-text">
+            If A has order m × n and B has order n × p,
+            their product AB has order m × p.
+        </p>
+
+        <div class="formula">
+            (AB)ᵢⱼ = Σ aᵢₖbₖⱼ
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="section-heading">
+        <span class="section-number">04 / APPLICATION</span>
+        <span class="section-tag">FUEL SYSTEM MATHEMATICS</span>
+    </div>
+
+    <h2 style="font:800 clamp(40px,6vw,65px)/1 var(--font-heading)">
+        MATRICES IN <span class="orange-text">FUEL MODELS.</span>
+    </h2>
+
+    <div class="math-panel">
+
+        <h3>Illustrative Fuel Data Representation</h3>
+
+        <p class="math-text">
+            Consider a hypothetical dataset containing
+            fuel-consumption measurements under different
+            operating conditions.
+        </p>
+
+        <div class="formula">
+            F = [ [5.2, 6.1], [4.8, 5.7] ]
+        </div>
+
+        <p class="math-text">
+            Rows and columns can represent different
+            experimental observations and operating conditions.
+            The values are illustrative, not measured vehicle data.
+        </p>
+
+    </div>
+
+    <div class="example-box">
+        <h3 style="font:700 24px var(--font-heading)">
+            Mathematical Connection
+        </h3>
+
+        <p class="math-text">
+            Matrix operations can organize experimental datasets
+            and support calculations involving multiple
+            variables. This demonstrates how a syllabus
+            mathematical concept can be applied to fuel-related
+            numerical information.
+        </p>
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="section-heading">
+        <span class="section-number">05 / SYLLABUS ALIGNMENT</span>
+        <span class="section-tag">ACADEMIC REFERENCE</span>
+    </div>
+
+    <div class="dashboard-note">
+        <span class="section-kicker">OFFICIAL SYLLABUS VERIFICATION PENDING</span>
+        <p>
+            This is an introductory matrix module.
+            The complete topic list, prescribed methods,
+            theorem statements and examination-oriented
+            examples must be verified against the official
+            U23MA102 Unit 01 syllabus before finalization.
+        </p>
+    </div>
+
+    <div class="unit-navigation">
+        <a href="../dashboard.html">← DASHBOARD</a>
+        <a href="unit-2-differential-calculus.html">
+            NEXT UNIT: DIFFERENTIAL CALCULUS →
+        </a>
+    </div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+
+    <div class="footer-main">
+        <a href="../index.html" class="brand">
+            <span class="brand-symbol">O<span>X</span></span>
+            <span class="brand-name">
+                OCTANEX
+                <small>MATHEMATICAL SYSTEMS</small>
+            </span>
+        </a>
+
+        <p>MATHEMATICS IN MOTION.</p>
+    </div>
+
+    <div class="footer-bottom">
+        <span>© 2026 OCTANEX</span>
+        <span>UNIT 01 / MATRICES</span>
+        <span>TEAM OCTANE DEMONS</span>
+    </div>
+
+    <div class="credits">
+        DESIGNED & DEVELOPED BY SABARISH P
+    </div>
+
+</footer>
+
+<button class="back-to-top" id="backToTop">↑</button>
+
+</body>
+</html>
