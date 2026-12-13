@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080909">
+
+<title>Unit 02 | Differential Calculus — OCTANEX</title>
+
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/script.js" defer></script>
+
+<style>
+.unit-hero {
+    padding-top:155px;
+    padding-bottom:65px;
+}
+
+.unit-code {
+    color:var(--orange);
+    font:12px var(--font-code);
+    letter-spacing:2px;
+}
+
+.unit-heading {
+    margin-top:25px;
+    font:900 clamp(65px,11vw,125px)/.85 var(--font-heading);
+}
+
+.unit-intro {
+    max-width:720px;
+    color:var(--muted);
+    margin-top:25px;
+    line-height:1.9;
+}
+
+.math-panel {
+    padding:30px;
+    margin:22px 0;
+    border:1px solid var(--border);
+    background:linear-gradient(145deg,#171c18,#0c0f0d);
+}
+
+.math-panel h3 {
+    font:700 26px var(--font-heading);
+    margin-bottom:13px;
+}
+
+.formula {
+    color:var(--orange-light);
+    font:clamp(17px,3vw,24px) var(--font-code);
+    margin:20px 0;
+    overflow-wrap:anywhere;
+}
+
+.math-text {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.9;
+}
+
+.topic-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:17px;
+    margin-top:25px;
+}
+
+.topic-card {
+    padding:24px;
+    border:1px solid var(--border);
+    background:var(--bg-soft);
+}
+
+.topic-card h3 {
+    color:var(--orange);
+    font:700 24px var(--font-heading);
+}
+
+.topic-card p {
+    color:var(--muted);
+    font-size:12px;
+    margin-top:8px;
+}
+
+.example-box {
+    padding:24px;
+    margin-top:20px;
+    border-left:2px solid var(--orange);
+    background:rgba(255,107,36,.045);
+}
+
+.unit-navigation {
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:55px;
+}
+
+.unit-navigation a {
+    padding:14px 20px;
+    border:1px solid var(--border);
+    color:var(--orange);
+    font:11px var(--font-code);
+}
+
+.unit-navigation a:hover {
+    border-color:var(--orange);
+}
+
+@media(max-width:600px) {
+    .topic-grid {
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader" id="loader">
+    <div class="loader-mark">O<span>X</span></div>
+    <div class="loader-line"></div>
+    <p>LOADING MATHEMATICAL MODULE</p>
+</div>
+
+<div class="ambient"></div>
+<div class="noise"></div>
+
+<header class="navbar">
+
+    <a href="../index.html" class="brand">
+        <span class="brand-symbol">O<span>X</span></span>
+        <span class="brand-name">
+            OCTANEX
+            <small>MATHEMATICAL SYSTEMS</small>
+        </span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="../index.html">HOME</a>
+        <a href="../dashboard.html">DASHBOARD</a>
+        <a href="../research.html">RESEARCH</a>
+        <a href="../simulator.html">SIMULATOR</a>
+    </nav>
+
+    <a href="../dashboard.html" class="nav-cta">ALL UNITS ↗</a>
+
+    <button class="menu-toggle" id="menuToggle"
+        aria-label="Toggle navigation">☰</button>
+
+</header>
+
+<main>
+
+<section class="section unit-hero">
+
+    <p class="unit-code">U23MA102 / UNIT 02</p>
+
+    <h1 class="unit-heading">
+        DIFFERENTIAL<br>
+        <span class="orange-text">CALCULUS.</span>
+    </h1>
+
+    <p class="section-kicker">
+        DERIVATIVES / RATES OF CHANGE
+    </p>
+
+    <p class="unit-intro">
+        Differential calculus is the mathematical study of
+        how quantities change. Derivatives describe the
+        instantaneous rate of change of a function and form
+        an important foundation for engineering mathematics.
+    </p>
+
+</section>
+
+<section class="section">
+
+    <div class="section-heading">
+        <span class="section-number">01 / FUNDAMENTALS</span>
+        <span class="section-tag">INTRODUCTION</span>
+    </div>
+
+    <div class="math-panel">
+
+        <h3>What is Differentiation?</h3>
+
+        <p class="math-text">
+            Differentiation is the mathematical process of
+            finding the derivative of a function. It measures
+            the instantaneous change in the dependent variable
+            with respect to the independent variable.
+        </p>
+
+        <div class="formula">
+            dy/dx = f'(x)
+        </div>
+
+        <p class="math-text">
+            The derivative represents the slope of the tangent
+            to the function's graph at a particular point,
+            when the derivative exists.
+        </p>
+
+    </div>
+
+    <div class="math-panel">
+
+        <h3>First Principle of Differentiation</h3>
+
+        <div class="formula">
+            f'(x) = lim h→0 [f(x+h)-f(x)]/h
+        </div>
+
+        <p class="math-text">
+            The derivative is defined as the limiting value
+            of the average rate of change as the interval
+            approaches zero.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="section-heading">
+        <span class="section-number">02 / RULES</span>
+        <span class="section-tag">DIFFERENTIATION METHODS</span>
+    </div>
+
+    <h2 style="font:800 clamp(40px,6vw,65px)/1 var(--font-heading)">
+        CORE <span class="orange-text">RULES.</span>
+    </h2>
+
+    <div class="topic-grid">
+
+        <article class="topic-card">
+            <h3>Power Rule</h3>
+            <p>For a differentiable power function.</p>
+            <div class="formula">
+                d/dx(xⁿ) = nxⁿ⁻¹
+            </div>
+        </article>
+
+        <article class="topic-card">
+            <h3>Constant Rule</h3>
+            <p>The derivative of a constant is zero.</p>
+            <div class="formula">
+                d/dx(c) = 0
+            </div>
+        </article>
+
+        <article class="topic-card">
+            <h3>Sum Rule</h3>
+            <p>The derivative of a sum equals the sum of the derivatives.</p>
+            <div class="formula">
+                (f+g)' = f'+g'
+            </div>
+        </article>
+
+        <article class="topic-card">
+            <h3>Product Rule</h3>
+            <p>Used when differentiating the product of two functions.</p>
+            <div class="formula">
+                (uv)' = uv' + vu'
+            </div>
+        </article>
+
+        <article class="topic-card">
+            <h3>Quotient Rule</h3>
+            <p>Used for the quotient of differentiable functions where the denominator is nonzero.</p>
+            <div class="formula">
+                (u/v)' = (vu'-uv')/v²
+            </div>
+        </article>
+
+        <article class="topic-card">
+            <h3>Chain Rule</h3>
+            <p>Used to differentiate composite functions.</p>
+            <div class="formula">
+                dy/dx = (dy/du)(du/dx)
+            </div>
+        </article>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="section-heading">
+        <span class="section-number">03 / WORKED EXAMPLE</span>
+        <span class="section-tag">MATHEMATICAL APPLICATION</span>
+    </div>
+
+    <div class="math-panel">
+
+        <h3>Example: Differentiate a Polynomial</h3>
+
+        <p class="math-text">
+            Given:
+        </p>
+
+        <div class="formula">
+            f(x) = 4x³ + 3x² + 5x + 8
+        </div>
+
+        <p class="math-text">
+            Applying the power rule to each term:
+        </p>
+
+        <div class="formula">
+            f'(x) = 12x² + 6x + 5
+        </div>
+
+        <p class="math-text">
+            Therefore, the derivative is
+            12x² + 6x + 5.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="section-heading">
+        <span class="section-number">04 / ENGINEERING APPLICATION</span>
+        <span class="section-tag">FUEL MATHEMATICAL MODELLING</span>
+    </div>
+
+    <h2 style="font:800 clamp(40px,6vw,65px)/1 var(--font-heading)">
+        RATE OF <span class="orange-text">CONSUMPTION.</span>
+    </h2>
+
+    <div class="math-panel">
+
+        <h3>Illustrative Fuel Consumption Function</h3>
+
+        <p class="math-text">
+            Consider a hypothetical mathematical model
+            representing cumulative fuel consumption as
+            a function of time.
+        </p>
+
+        <div class="formula">
+            F(t) = 2t² + 3t
+        </div>
+
+        <p class="math-text">
+            Where F(t) represents fuel consumed in litres
+            and t represents time in hours within this
+            illustrative model.
+        </p>
+
+        <h3 style="margin-top:30px">
+            Find the Instantaneous Consumption Rate
+        </h3>
+
+        <div class="formula">
+            dF/dt = 4t + 3
+        </div>
+
+        <p class="math-text">
+            At t = 2 hours:
+        </p>
+
+        <div class="formula">
+            dF/dt = 4(2) + 3 = 11 L/h
+        </div>
+
+        <p class="math-text">
+            The mathematical model gives an instantaneous
+            consumption rate of 11 litres per hour at
+            the specified point. This is an illustrative
+            example, not a real vehicle measurement.
+        </p>
+
+    </div>
+
+    <div class="example-box">
+        <h3 style="font:700 24px var(--font-heading)">
+            Engineering Connection
+        </h3>
+
+        <p class="math-text">
+            Derivatives help describe how a modelled fuel
+            consumption rate changes with time. They can
+            also support the analysis of mathematical
+            functions representing operating conditions.
+        </p>
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="section-heading">
+        <span class="section-number">05 / ACADEMIC ALIGNMENT</span>
+        <span class="section-tag">U23MA102</span>
+    </div>
+
+    <div class="dashboard-note">
+        <span class="section-kicker">
+            OFFICIAL SYLLABUS VERIFICATION PENDING
+        </span>
+
+        <p>
+            This is an introductory differential calculus
+            module. The exact prescribed topics, methods,
+            theorems and examination requirements must be
+            checked against the official U23MA102 syllabus.
+        </p>
+    </div>
+
+    <div class="unit-navigation">
+        <a href="unit-1-matrices.html">
+            ← PREVIOUS: MATRICES
+        </a>
+
+        <a href="unit-3-multivariable-calculus.html">
+            NEXT: MULTIVARIABLE CALCULUS →
+        </a>
+    </div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+
+    <div class="footer-main">
+        <a href="../index.html" class="brand">
+            <span class="brand-symbol">O<span>X</span></span>
+            <span class="brand-name">
+                OCTANEX
+                <small>MATHEMATICAL SYSTEMS</small>
+            </span>
+        </a>
+
+        <p>MATHEMATICS IN MOTION.</p>
+    </div>
+
+    <div class="footer-bottom">
+        <span>© 2026 OCTANEX</span>
+        <span>UNIT 02 / DIFFERENTIAL CALCULUS</span>
+        <span>TEAM OCTANE DEMONS</span>
+    </div>
+
+    <div class="credits">
+        DESIGNED & DEVELOPED BY SABARISH P
+    </div>
+
+</footer>
+
+<button class="back-to-top" id="backToTop">↑</button>
+
+</body>
+</html>
