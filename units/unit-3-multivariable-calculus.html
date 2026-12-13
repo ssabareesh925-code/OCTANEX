@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>Unit 03 | Multivariable Calculus — OCTANEX</title>
+  <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    .unit-hero {
+      min-height: 55vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 8% 65px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 85% 35%, rgba(255, 105, 20, .13), transparent 45%),
+        linear-gradient(120deg, #090909, #15100c);
+      border-bottom: 1px solid rgba(255, 145, 50, .2);
+    }
+
+    .unit-kicker {
+      color: #ff8735;
+      font-family: "Space Mono", monospace;
+      letter-spacing: 4px;
+      font-size: .78rem;
+      margin-bottom: 20px;
+    }
+
+    .unit-hero h1 {
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      line-height: .95;
+      max-width: 900px;
+      margin: 0;
+      color: #f5f1eb;
+    }
+
+    .unit-hero h1 span { color: #ff8735; }
+
+    .unit-hero p {
+      max-width: 680px;
+      color: #aaa39b;
+      line-height: 1.8;
+      margin-top: 25px;
+    }
+
+    .unit-content {
+      max-width: 1150px;
+      margin: auto;
+      padding: 65px 7%;
+    }
+
+    .topic {
+      margin-bottom: 55px;
+      padding-bottom: 35px;
+      border-bottom: 1px solid rgba(255,255,255,.09);
+    }
+
+    .topic-label {
+      color: #ff8735;
+      font: 12px "Space Mono", monospace;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .topic h2 {
+      color: #f4eee7;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      margin: 0 0 18px;
+    }
+
+    .topic p, .topic li {
+      color: #aaa39b;
+      line-height: 1.85;
+    }
+
+    .topic ul { padding-left: 22px; }
+
+    .formula {
+      background: linear-gradient(120deg, #17120e, #100e0c);
+      border: 1px solid rgba(255,135,53,.25);
+      border-left: 3px solid #ff8735;
+      padding: 23px;
+      margin: 22px 0;
+      border-radius: 5px;
+      color: #ffc18d;
+      font-family: "Space Mono", monospace;
+      font-size: clamp(.9rem, 2vw, 1.15rem);
+      overflow-x: auto;
+    }
+
+    .formula small {
+      display: block;
+      color: #8e8379;
+      font-family: inherit;
+      font-size: .72rem;
+      margin-bottom: 12px;
+    }
+
+    .example {
+      background: #111;
+      border: 1px solid rgba(255,255,255,.1);
+      padding: 25px;
+      border-radius: 7px;
+      margin-top: 20px;
+    }
+
+    .example h3 {
+      color: #ff8735;
+      margin-top: 0;
+    }
+
+    .example p { margin-bottom: 10px; }
+
+    .unit-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 45px;
+    }
+
+    .unit-nav a {
+      color: #ffad70;
+      text-decoration: none;
+      border: 1px solid rgba(255,135,53,.35);
+      padding: 13px 19px;
+      border-radius: 4px;
+      transition: .25s;
+    }
+
+    .unit-nav a:hover {
+      background: rgba(255,135,53,.1);
+      border-color: #ff8735;
+    }
+
+    .notice {
+      color: #92877d;
+      font-size: .85rem;
+      line-height: 1.7;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: #101010;
+      border-radius: 5px;
+    }
+
+    @media(max-width:600px) {
+      .unit-hero { padding-left: 6%; padding-right: 6%; }
+      .unit-content { padding-left: 6%; padding-right: 6%; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="loader">
+    <div class="loader-content">
+      <span>OCTANEX</span>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <a href="../index.html" class="logo">OCTANEX<span>.</span></a>
+
+    <button id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+    <div class="nav-links">
+      <a href="../index.html">HOME</a>
+      <a href="../dashboard.html">DASHBOARD</a>
+      <a href="../research.html">RESEARCH</a>
+      <a href="../team.html">TEAM</a>
+    </div>
+  </nav>
+
+  <header class="unit-hero">
+    <div class="unit-kicker">MATHEMATICAL FRAMEWORK / 03</div>
+    <h1>MULTIVARIABLE<br><span>CALCULUS.</span></h1>
+    <p>
+      Exploring mathematical functions that depend on multiple variables,
+      and understanding how changes in one variable influence a system.
+    </p>
+  </header>
+
+  <main class="unit-content">
+
+    <section class="topic reveal">
+      <div class="topic-label">03.01 / FOUNDATIONS</div>
+      <h2>Functions of Several Variables</h2>
+
+      <p>
+        A multivariable function is a mathematical relationship in which
+        an output depends on two or more independent variables.
+        Unlike a single-variable function, it describes systems where
+        multiple factors influence the same result.
+      </p>
+
+      <div class="formula">
+        <small>GENERAL FORM</small>
+        z = f(x, y)
+      </div>
+
+      <p>
+        Here, x and y are independent variables, while z is the dependent
+        variable. The function assigns an output value for each permitted
+        combination of inputs.
+      </p>
+
+      <div class="example">
+        <h3>Illustrative application</h3>
+        <p>
+          Consider a simplified mathematical model in which a vehicle's
+          fuel-use estimate depends on speed and travel time:
+        </p>
+        <div class="formula">
+          F(v,t) = 0.02v + 0.5t
+        </div>
+        <p>
+          In this illustrative model, v represents speed and t represents
+          time. The equation demonstrates how two independent variables
+          can contribute to one output.
+        </p>
+      </div>
+    </section>
+
+    <section class="topic reveal">
+      <div class="topic-label">03.02 / FIRST-ORDER ANALYSIS</div>
+      <h2>Partial Differentiation</h2>
+
+      <p>
+        Partial differentiation measures how a multivariable function
+        changes with respect to one variable while the other variables
+        are treated as constants.
+      </p>
+
+      <div class="formula">
+        <small>PARTIAL DERIVATIVES</small>
+        ∂z/∂x = fₓ(x,y)<br><br>
+        ∂z/∂y = fᵧ(x,y)
+      </div>
+
+      <p>
+        The symbol ∂ represents a partial derivative. It is used when
+        a function contains more than one independent variable.
+      </p>
+
+      <div class="example">
+        <h3>Worked example</h3>
+        <p>Given the function:</p>
+        <div class="formula">
+          z = x²y + 3xy² + 5
+        </div>
+
+        <p><strong>Differentiate with respect to x:</strong></p>
+        <div class="formula">
+          ∂z/∂x = 2xy + 3y²
+        </div>
+
+        <p><strong>Differentiate with respect to y:</strong></p>
+        <div class="formula">
+          ∂z/∂y = x² + 6xy
+        </div>
+      </div>
+    </section>
+
+    <section class="topic reveal">
+      <div class="topic-label">03.03 / SECOND-ORDER ANALYSIS</div>
+      <h2>Higher-Order Partial Derivatives</h2>
+
+      <p>
+        Partial derivatives can be differentiated again to obtain
+        second-order and higher-order derivatives. These derivatives
+        help describe how the rate of change itself varies.
+      </p>
+
+      <div class="formula">
+        <small>SECOND-ORDER PARTIAL DERIVATIVES</small>
+        ∂²z/∂x²<br><br>
+        ∂²z/∂y²<br><br>
+        ∂²z/∂x∂y
+      </div>
+
+      <div class="example">
+        <h3>Worked example</h3>
+        <p>For:</p>
+        <div class="formula">
+          z = x²y + 3xy²
+        </div>
+
+        <p>First-order derivatives:</p>
+        <div class="formula">
+          zₓ = 2xy + 3y²<br>
+          zᵧ = x² + 6xy
+        </div>
+
+        <p>Second-order derivatives:</p>
+        <div class="formula">
+          zₓₓ = 2y<br>
+          zᵧᵧ = 6x<br>
+          zₓᵧ = 2x + 6y
+        </div>
+      </div>
+    </section>
+
+    <section class="topic reveal">
+      <div class="topic-label">03.04 / COMBINED CHANGE</div>
+      <h2>Total Differentiation</h2>
+
+      <p>
+        Total differentiation describes the combined change in a
+        dependent variable when multiple independent variables change.
+      </p>
+
+      <div class="formula">
+        <small>FOR z = f(x,y)</small>
+        dz = (∂z/∂x) dx + (∂z/∂y) dy
+      </div>
+
+      <p>
+        The expression combines the contribution from changes in x
+        and changes in y.
+      </p>
+
+      <div class="example">
+        <h3>Worked example</h3>
+        <p>Consider:</p>
+        <div class="formula">
+          z = x² + 3y²
+        </div>
+
+        <p>Partial derivatives:</p>
+        <div class="formula">
+          ∂z/∂x = 2x<br>
+          ∂z/∂y = 6y
+        </div>
+
+        <p>Therefore, the total differential is:</p>
+        <div class="formula">
+          dz = 2x dx + 6y dy
+        </div>
+      </div>
+    </section>
+
+    <section class="topic reveal">
+      <div class="topic-label">03.05 / MATHEMATICAL APPLICATION</div>
+      <h2>Multiple Factors in Fuel Modelling</h2>
+
+      <p>
+        Multivariable calculus provides a mathematical framework for
+        studying systems influenced by several inputs. In a simplified
+        fuel-use model, variables could represent speed, time, and
+        an additional operating condition.
+      </p>
+
+      <div class="formula">
+        F = f(v,t,r)
+      </div>
+
+      <ul>
+        <li>v — speed variable</li>
+        <li>t — travel-time variable</li>
+        <li>r — an additional model input</li>
+        <li>F — estimated fuel-use output</li>
+      </ul>
+
+      <p>
+        Partial derivatives can examine the model's sensitivity to
+        individual inputs, while total differentiation can describe
+        combined changes.
+      </p>
+    </section>
+
+    <div class="notice">
+      <strong>SYLLABUS ALIGNMENT NOTE</strong><br>
+      This is an introductory learning draft. Verify the exact topics,
+      notation, and prescribed methods against the official U23MA102
+      syllabus before treating this page as the final unit content.
+    </div>
+
+    <div class="unit-nav">
+      <a href="unit-2-differential-calculus.html">← UNIT 02</a>
+      <a href="unit-4-integral-calculus.html">UNIT 04 →</a>
+    </div>
+
+  </main>
+
+  <a href="#" class="back-to-top" aria-label="Back to top">↑</a>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>
