@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>Unit 05 | Differential Equations — OCTANEX</title>
+  <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    .unit-hero {
+      min-height: 55vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 8% 65px;
+      background:
+        radial-gradient(ellipse at 85% 35%, rgba(255,105,20,.13), transparent 45%),
+        linear-gradient(120deg,#090909,#15100c);
+      border-bottom: 1px solid rgba(255,145,50,.2);
+    }
+
+    .unit-kicker {
+      color: #ff8735;
+      font-family: "Space Mono",monospace;
+      letter-spacing: 4px;
+      font-size: .78rem;
+      margin-bottom: 20px;
+    }
+
+    .unit-hero h1 {
+      font-size: clamp(3rem,8vw,6.5rem);
+      line-height: .95;
+      max-width: 900px;
+      margin: 0;
+      color: #f5f1eb;
+    }
+
+    .unit-hero h1 span { color: #ff8735; }
+
+    .unit-hero p {
+      max-width: 680px;
+      color: #aaa39b;
+      line-height: 1.8;
+      margin-top: 25px;
+    }
+
+    .unit-content {
+      max-width: 1150px;
+      margin: auto;
+      padding: 65px 7%;
+    }
+
+    .topic {
+      margin-bottom: 55px;
+      padding-bottom: 35px;
+      border-bottom: 1px solid rgba(255,255,255,.09);
+    }
+
+    .topic-label {
+      color: #ff8735;
+      font: 12px "Space Mono",monospace;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .topic h2 {
+      color: #f4eee7;
+      font-size: clamp(1.7rem,4vw,2.5rem);
+      margin: 0 0 18px;
+    }
+
+    .topic p,.topic li {
+      color: #aaa39b;
+      line-height: 1.85;
+    }
+
+    .topic ul { padding-left: 22px; }
+
+    .formula {
+      background: linear-gradient(120deg,#17120e,#100e0c);
+      border: 1px solid rgba(255,135,53,.25);
+      border-left: 3px solid #ff8735;
+      padding: 23px;
+      margin: 22px 0;
+      border-radius: 5px;
+      color: #ffc18d;
+      font-family: "Space Mono",monospace;
+      font-size: clamp(.9rem,2vw,1.15rem);
+      overflow-x: auto;
+    }
+
+    .formula small {
+      display: block;
+      color: #8e8379;
+      font-size: .72rem;
+      margin-bottom: 12px;
+    }
+
+    .example {
+      background: #111;
+      border: 1px solid rgba(255,255,255,.1);
+      padding: 25px;
+      border-radius: 7px;
+      margin-top: 20px;
+    }
+
+    .example h3 {
+      color: #ff8735;
+      margin-top: 0;
+    }
+
+    .unit-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 45px;
+    }
+
+    .unit-nav a {
+      color: #ffad70;
+      text-decoration: none;
+      border: 1px solid rgba(255,135,53,.35);
+      padding: 13px 19px;
+      border-radius: 4px;
+      transition: .25s;
+    }
+
+    .unit-nav a:hover {
+      background: rgba(255,135,53,.1);
+      border-color: #ff8735;
+    }
+
+    .notice {
+      color: #92877d;
+      font-size: .85rem;
+      line-height: 1.7;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: #101010;
+      border-radius: 5px;
+    }
+
+    @media(max-width:600px) {
+      .unit-hero { padding-left: 6%; padding-right: 6%; }
+      .unit-content { padding-left: 6%; padding-right: 6%; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="loader">
+    <div class="loader-content">
+      <span>OCTANEX</span>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <a href="../index.html" class="logo">OCTANEX<span>.</span></a>
+    <button id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+    <div class="nav-links">
+      <a href="../index.html">HOME</a>
+      <a href="../dashboard.html">DASHBOARD</a>
+      <a href="../research.html">RESEARCH</a>
+      <a href="../team.html">TEAM</a>
+    </div>
+  </nav>
+
+  <header class="unit-hero">
+    <div class="unit-kicker">MATHEMATICAL FRAMEWORK / 05</div>
+    <h1>DIFFERENTIAL<br><span>EQUATIONS.</span></h1>
+    <p>
+      Understanding equations that connect unknown functions with their
+      derivatives — a mathematical framework for describing change.
+    </p>
+  </header>
+
+  <main class="unit-content">
+
+    <section class="topic reveal">
+      <div class="topic-label">05.01 / FOUNDATIONS</div>
+      <h2>Introduction to Differential Equations</h2>
+
+      <p>
+        A differential equation is an equation involving an unknown
+        function and one or more of its derivatives. It is used to
+        represent relationships involving rates of change.
+      </p>
+
+      <div class="formula">
+        <small>GENERAL EXAMPLE</small>
+        dy/dx + y = 0
+      </div>
+
+      <p>
+        The objective is to determine a function y that satisfies
+        the given differential equation.
+      </p>
+
+      <div class="example">
+        <h3>Worked example</h3>
+        <p>Consider:</p>
+        <div class="formula">dy/dx = 3x²</div>
+
+        <p>Integrating both sides:</p>
+        <div class="formula">
+          y = ∫ 3x² dx<br>
+          y = x³ + C
+        </div>
+      </div>
+    </section>
+
+    <section class="topic reveal">
+      <div class="topic-label">05.02 / CLASSIFICATION</div>
+      <h2>Order and Degree</h2>
+
+      <p>
+        Differential equations can be classified by their order
+        and degree.
+      </p>
+
+      <ul>
+        <li><strong>Order:</strong> The highest order derivative present in the equation.</li>
+        <li><strong>Degree:</strong> The power of the highest order derivative, provided the equation is polynomial in its derivatives.</li>
+      </ul>
+
+      <div class="example">
+        <h3>Example A</h3>
+        <div class="formula">
+          d²y/dx² + 5(dy/dx) + 6y = 0
+        </div>
+        <p>Highest derivative: second order.</p>
+        <p><strong>Order = 2, Degree = 1.</strong></p>
+      </div>
+
+      <div class="example">
+        <h3>Example B</h3>
+        <div class="formula">
+          (d²y/dx²)³ + dy/dx + y = 0
+        </div>
+        <p>Highest derivative: second order, raised to power three.</p>
+        <p><strong>Order = 2, Degree = 3.</strong></p>
+      </div>
+    </section>
+
+    <section class="topic reveal">
+      <div class="topic-label">05.03 / EQUATION FORMATION</div>
+      <h2>Formation of Differential Equations</h2>
+
+      <p>
+        A differential equation can be formed by differentiating
+        a family of functions and eliminating arbitrary constants.
+      </p>
+
+      <div class="example">
+        <h3>Worked example</h3>
+        <p>Given the family:</p>
+        <div class="formula">
+          y = mx + c
+        </div>
+
+        <p>Differentiate with respect to x:</p>
+        <div class="formula">
+          dy/dx = m
+        </div>
+
+        <p>Differentiate again:</p>
+        <div class="formula">
+          d²y/dx² = 0
+        </div>
+
+        <p>
+          The resulting differential equation after eliminating
+          the arbitrary constants is:
+        </p>
+
+        <div class="formula">
+          d²y/dx² = 0
+        </div>
+      </div>
+    </section>
+
+    <section class="topic reveal">
+      <div class="topic-label">05.04 / VARIABLE SEPARATION</div>
+      <h2>Variables Separable Method</h2>
+
+      <p>
+        A separable differential equation can be rearranged so that
+        expressions involving y and dy appear on one side, while
+        expressions involving x and dx appear on the other.
+      </p>
+
+      <div class="formula">
+        <small>GENERAL FORM</small>
+        dy/dx = g(x)h(y)
+      </div>
+
+      <p>Separating variables:</p>
+
+      <div class="formula">
+        dy/h(y) = g(x) dx
+      </div>
+
+      <div class="example">
+        <h3>Worked example</h3>
+        <p>Solve:</p>
+        <div class="formula">
+          dy/dx = 2xy
+        </div>
+
+        <p>Separate the variables:</p>
+        <div class="formula">
+          dy/y = 2x dx
+        </div>
+
+        <p>Integrate both sides:</p>
+        <div class="formula">
+          ln|y| = x² + C
+        </div>
+
+        <p>Therefore:</p>
+        <div class="formula">
+          y = Aeˣ²
+        </div>
+        <p>
+          Here, A is an arbitrary constant.
+        </p>
+      </div>
+    </section>
+
+    <section class="topic reveal">
+      <div class="topic-label">05.05 / FIRST-ORDER LINEAR EQUATIONS</div>
+      <h2>Linear Differential Equations</h2>
+
+      <p>
+        A first-order linear differential equation can be expressed
+        in the standard form:
+      </p>
+
+      <div class="formula">
+        <small>STANDARD FORM</small>
+        dy/dx + P(x)y = Q(x)
+      </div>
+
+      <p>The integrating factor is:</p>
+
+      <div class="formula">
+        IF = e^(∫P(x) dx)
+      </div>
+
+      <div class="example">
+        <h3>Worked example</h3>
+        <p>Solve:</p>
+
+        <div class="formula">
+          dy/dx + y = 2
+        </div>
+
+        <p>Compare with the standard form:</p>
+
+        <div class="formula">
+          P(x) = 1, &nbsp; Q(x) = 2
+        </div>
+
+        <p>Calculate the integrating factor:</p>
+
+        <div class="formula">
+          IF = e^(∫1 dx) = eˣ
+        </div>
+
+        <p>Multiply the equation by eˣ:</p>
+
+        <div class="formula">
+          eˣ(dy/dx) + eˣy = 2eˣ
+        </div>
+
+        <p>Combine as a product derivative:</p>
+
+        <div class="formula">
+          d/dx(yeˣ) = 2eˣ
+        </div>
+
+        <p>Integrate:</p>
+
+        <div class="formula">
+          yeˣ = 2eˣ + C
+        </div>
+
+        <p>Final solution:</p>
+
+        <div class="formula">
+          y = 2 + Ce⁻ˣ
+        </div>
+      </div>
+    </section>
+
+    <section class="topic reveal">
+      <div class="topic-label">05.06 / MATHEMATICAL APPLICATION</div>
+      <h2>Rate-Based Fuel Modelling</h2>
+
+      <p>
+        Differential equations can describe a quantity whose rate
+        of change depends on its current value. A simplified
+        mathematical model can be written as:
+      </p>
+
+      <div class="formula">
+        dF/dt = k
+      </div>
+
+      <p>
+        Here, F represents accumulated fuel consumption, t represents
+        time, and k is a constant consumption rate.
+      </p>
+
+      <p>Integrating:</p>
+
+      <div class="formula">
+        F(t) = kt + C
+      </div>
+
+      <p>
+        If the initial accumulated consumption is zero, then C = 0:
+      </p>
+
+      <div class="formula">
+        F(t) = kt
+      </div>
+
+      <p>
+        This simple model illustrates how a differential equation
+        connects an instantaneous rate to an accumulated quantity.
+        It is a mathematical example, not a real-world vehicle
+        prediction model.
+      </p>
+    </section>
+
+    <div class="notice">
+      <strong>SYLLABUS ALIGNMENT NOTE</strong><br>
+      This is an introductory learning draft. Confirm the exact
+      differential-equation methods and prescribed topics using
+      the official U23MA102 syllabus before final submission.
+    </div>
+
+    <div class="unit-nav">
+      <a href="unit-4-integral-calculus.html">← UNIT 04</a>
+      <a href="../dashboard.html">BACK TO DASHBOARD →</a>
+    </div>
+
+  </main>
+
+  <a href="#" class="back-to-top" aria-label="Back to top">↑</a>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>
