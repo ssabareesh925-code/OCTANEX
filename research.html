@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>Research Centre | OCTANEX</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .research-hero {
+      min-height: 62vh;
+      padding: 140px 8% 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse at 80% 40%,rgba(255,105,20,.17),transparent 45%),
+        linear-gradient(120deg,#080808,#17100b);
+      border-bottom: 1px solid rgba(255,135,53,.2);
+    }
+
+    .eyebrow {
+      color: #ff8735;
+      font: 12px "Space Mono",monospace;
+      letter-spacing: 4px;
+      margin-bottom: 22px;
+    }
+
+    .research-hero h1 {
+      color: #f5f1eb;
+      font-size: clamp(3.5rem,9vw,7rem);
+      line-height: .92;
+      margin: 0;
+    }
+
+    .research-hero h1 span { color: #ff8735; }
+
+    .research-hero p {
+      max-width: 680px;
+      color: #aaa39b;
+      line-height: 1.9;
+      margin-top: 25px;
+    }
+
+    .research-container {
+      max-width: 1180px;
+      margin: auto;
+      padding: 75px 7%;
+    }
+
+    .section-heading {
+      margin-bottom: 28px;
+    }
+
+    .section-heading small {
+      color: #ff8735;
+      font: 11px "Space Mono",monospace;
+      letter-spacing: 3px;
+    }
+
+    .section-heading h2 {
+      color: #f5f1eb;
+      font-size: clamp(2rem,5vw,3.2rem);
+      margin: 12px 0;
+    }
+
+    .section-heading p {
+      color: #aaa39b;
+      line-height: 1.8;
+      max-width: 760px;
+    }
+
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+      gap: 18px;
+      margin: 35px 0 75px;
+    }
+
+    .research-card {
+      background: linear-gradient(145deg,#17120e,#0e0e0e);
+      border: 1px solid rgba(255,135,53,.2);
+      padding: 27px;
+      border-radius: 7px;
+      transition: .3s;
+    }
+
+    .research-card:hover {
+      transform: translateY(-5px);
+      border-color: #ff8735;
+    }
+
+    .research-card .number {
+      color: #ff8735;
+      font: 12px "Space Mono",monospace;
+    }
+
+    .research-card h3 {
+      color: #f5f1eb;
+      margin: 16px 0 10px;
+    }
+
+    .research-card p {
+      color: #a69d94;
+      line-height: 1.8;
+      font-size: .94rem;
+    }
+
+    .research-block {
+      padding: 35px;
+      margin: 30px 0;
+      background: #111;
+      border-left: 3px solid #ff8735;
+      border-radius: 5px;
+    }
+
+    .research-block h3 {
+      color: #ff8735;
+      margin-top: 0;
+    }
+
+    .research-block p,
+    .research-block li {
+      color: #aaa39b;
+      line-height: 1.9;
+    }
+
+    .equation {
+      color: #ffc18d;
+      background: #0b0b0b;
+      padding: 20px;
+      margin: 18px 0;
+      border: 1px solid rgba(255,135,53,.2);
+      font-family: "Space Mono",monospace;
+      overflow-x: auto;
+    }
+
+    .unit-mapping {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 30px 0 70px;
+      color: #aaa39b;
+    }
+
+    .unit-mapping th,
+    .unit-mapping td {
+      text-align: left;
+      padding: 17px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      line-height: 1.6;
+    }
+
+    .unit-mapping th {
+      color: #ff8735;
+      font: 11px "Space Mono",monospace;
+      letter-spacing: 1px;
+    }
+
+    .unit-mapping td:first-child {
+      color: #f5f1eb;
+      font-weight: 600;
+    }
+
+    .research-note {
+      padding: 20px;
+      background: #111;
+      border: 1px solid rgba(255,255,255,.1);
+      color: #aaa39b;
+      line-height: 1.8;
+      border-radius: 5px;
+      font-size: .9rem;
+    }
+
+    @media(max-width:650px) {
+      .research-hero { padding-left: 6%; padding-right: 6%; }
+      .research-container { padding-left: 6%; padding-right: 6%; }
+      .unit-mapping { font-size: .82rem; }
+      .unit-mapping th,.unit-mapping td { padding: 10px 7px; }
+      .research-block { padding: 23px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="loader">
+    <div class="loader-content">
+      <span>OCTANEX</span>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">OCTANEX<span>.</span></a>
+    <button id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+    <div class="nav-links">
+      <a href="index.html">HOME</a>
+      <a href="dashboard.html">DASHBOARD</a>
+      <a href="research.html" class="active">RESEARCH</a>
+      <a href="team.html">TEAM</a>
+    </div>
+  </nav>
+
+  <header class="research-hero">
+    <div class="eyebrow">OCTANEX / RESEARCH DIVISION</div>
+    <h1>BEYOND THE<br><span>EQUATION.</span></h1>
+    <p>
+      A mathematics-centred exploration of fuel-related systems
+      through calculus, mathematical modelling, and the analysis
+      of changing quantities.
+    </p>
+  </header>
+
+  <main class="research-container">
+
+    <section class="reveal">
+      <div class="section-heading">
+        <small>01 / RESEARCH OVERVIEW</small>
+        <h2>The Mathematical Mission</h2>
+        <p>
+          OCTANEX explores how engineering-related quantities can be
+          represented and studied using mathematical principles.
+          Its central academic focus is the application of the
+          Calculus for Engineers syllabus to simplified fuel-related
+          mathematical models.
+        </p>
+      </div>
+    </section>
+
+    <section class="research-grid reveal">
+
+      <article class="research-card">
+        <div class="number">OBJECTIVE 01</div>
+        <h3>Mathematical Modelling</h3>
+        <p>
+          Represent selected fuel-related quantities using
+          mathematical expressions and functions.
+        </p>
+      </article>
+
+      <article class="research-card">
+        <div class="number">OBJECTIVE 02</div>
+        <h3>Rate of Change</h3>
+        <p>
+          Examine how differentiation describes changes in
+          mathematical models.
+        </p>
+      </article>
+
+      <article class="research-card">
+        <div class="number">OBJECTIVE 03</div>
+        <h3>Accumulation</h3>
+        <p>
+          Explore how integration connects rates with
+          accumulated quantities.
+        </p>
+      </article>
+
+      <article class="research-card">
+        <div class="number">OBJECTIVE 04</div>
+        <h3>Multiple Variables</h3>
+        <p>
+          Study functions that depend on several variables
+          using partial differentiation.
+        </p>
+      </article>
+
+    </section>
+
+    <section class="reveal">
+      <div class="section-heading">
+        <small>02 / MATHEMATICAL FOUNDATION</small>
+        <h2>The Mathematics Behind OCTANEX</h2>
+        <p>
+          The project uses mathematical concepts as its foundation.
+          Fuel-related examples provide a context for understanding
+          the equations, not a claim of real-world vehicle testing.
+        </p>
+      </div>
+
+      <div class="research-block">
+        <h3>Differential Calculus</h3>
+        <p>
+          Differentiation measures the instantaneous rate of change
+          of a function.
+        </p>
+        <div class="equation">
+          f'(x) = lim[h→0] (f(x+h)-f(x))/h
+        </div>
+      </div>
+
+      <div class="research-block">
+        <h3>Multivariable Calculus</h3>
+        <p>
+          Partial derivatives measure how a function changes
+          with respect to one independent variable while
+          other variables remain fixed.
+        </p>
+        <div class="equation">
+          z = f(x,y)<br><br>
+          ∂z/∂x , &nbsp; ∂z/∂y
+        </div>
+      </div>
+
+      <div class="research-block">
+        <h3>Integral Calculus</h3>
+        <p>
+          Integration represents accumulation and can recover
+          a quantity from its rate of change.
+        </p>
+        <div class="equation">
+          F(b)-F(a) = ∫ₐᵇ f(x) dx
+        </div>
+      </div>
+
+      <div class="research-block">
+        <h3>Differential Equations</h3>
+        <p>
+          Differential equations express relationships between
+          an unknown function and its derivatives.
+        </p>
+        <div class="equation">
+          dy/dx + P(x)y = Q(x)
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="section-heading">
+        <small>03 / ACADEMIC STRUCTURE</small>
+        <h2>Five-Unit Mathematics Framework</h2>
+        <p>
+          The following is the current planned mapping of OCTANEX
+          content to the five unit pages. Verify it against the
+          official U23MA102 syllabus.
+        </p>
+      </div>
+
+      <table class="unit-mapping">
+        <thead>
+          <tr>
+            <th>UNIT</th>
+            <th>MATHEMATICAL AREA</th>
+            <th>PROJECT CONTEXT</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>01</td>
+            <td>Matrices</td>
+            <td>Organising mathematical data</td>
+          </tr>
+          <tr>
+            <td>02</td>
+            <td>Differential Calculus</td>
+            <td>Rate of change</td>
+          </tr>
+          <tr>
+            <td>03</td>
+            <td>Multivariable Calculus</td>
+            <td>Multiple influencing variables</td>
+          </tr>
+          <tr>
+            <td>04</td>
+            <td>Integral Calculus</td>
+            <td>Accumulated quantities</td>
+          </tr>
+          <tr>
+            <td>05</td>
+            <td>Differential Equations</td>
+            <td>Rate-based mathematical models</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="reveal">
+      <div class="section-heading">
+        <small>04 / METHODOLOGY</small>
+        <h2>Research Methodology</h2>
+      </div>
+
+      <div class="research-block">
+        <h3>01 — Identify the mathematical problem</h3>
+        <p>
+          Select a simplified fuel-related quantity that can
+          be represented through a mathematical function.
+        </p>
+      </div>
+
+      <div class="research-block">
+        <h3>02 — Formulate the model</h3>
+        <p>
+          Define variables, parameters, assumptions, and
+          mathematical relationships.
+        </p>
+      </div>
+
+      <div class="research-block">
+        <h3>03 — Apply calculus</h3>
+        <p>
+          Use relevant mathematical methods such as
+          differentiation, integration, and differential equations.
+        </p>
+      </div>
+
+      <div class="research-block">
+        <h3>04 — Evaluate the result</h3>
+        <p>
+          Check calculations, interpret mathematical outputs,
+          and identify the limitations of the model.
+        </p>
+      </div>
+
+      <div class="research-block">
+        <h3>05 — Present findings</h3>
+        <p>
+          Organise the equations, worked examples, and explanations
+          into a structured digital learning platform.
+        </p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="section-heading">
+        <small>05 / RESEARCH SCOPE</small>
+        <h2>Scope and Limitations</h2>
+      </div>
+
+      <div class="research-block">
+        <h3>Project Scope</h3>
+        <ul>
+          <li>Mathematics-focused learning and demonstrations.</li>
+          <li>Five-unit calculus framework.</li>
+          <li>Simplified fuel-related mathematical examples.</li>
+          <li>Step-by-step derivations and worked problems.</li>
+          <li>Digital presentation of mathematical concepts.</li>
+        </ul>
+      </div>
+
+      <div class="research-block">
+        <h3>Limitations</h3>
+        <ul>
+          <li>Simplified equations are illustrative, not validated vehicle models.</li>
+          <li>No physical fuel-efficiency experiments are claimed.</li>
+          <li>Results depend on stated assumptions and selected inputs.</li>
+          <li>Real-world conclusions require measured data and validation.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="research-note">
+      <strong>ACADEMIC INTEGRITY</strong><br>
+      OCTANEX presents mathematical illustrations for educational
+      purposes. All equations, syllabus mappings, assumptions, and
+      conclusions should be checked before academic submission.
+    </div>
+
+  </main>
+
+  <a href="#" class="back-to-top" aria-label="Back to top">↑</a>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
